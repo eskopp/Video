@@ -22,7 +22,7 @@ Die Bewertungen zu Bild und Didaktik sind eine Einschätzung aus Einzelbildern.
 | Didaktik | Manim | Winkel, Bahngleichung, Zahlen und Schattenkegel entstehen vor den Augen. |
 | Wissenschaftliche Präzision | Manim | Gleiche Daten, aber Formeln und Herleitungen sind sichtbar und prüfbar. |
 | Renderzeit | Manim | Etwa 15-mal schneller, Korrekturen sind in Minuten sichtbar. |
-| Wartbarkeit | Manim | Weniger Code insgesamt, Formeln und Text ohne eigene Hilfsfunktionen. |
+| Wartbarkeit | Manim | Insgesamt etwas weniger Code (507 gegen 542 Zeilen), der Szenencode ist aber länger. |
 
 ## Entwicklungsaufwand und Token
 
@@ -32,7 +32,7 @@ Stand. Manim konnte alles davon übernehmen.
 
 | | Blender | Manim |
 |---|---|---|
-| Dauer einschließlich Rendern | rund 65 min | rund 30 min |
+| Dauer einschließlich Rendern | rund 65 min | rund 20 min |
 | Ausgabe-Token | rund 38 000 | rund 30 000 |
 | Gelesene Cache-Token | rund 3,5 Mio. | rund 1,7 Mio. |
 | Modellaufrufe | 32 | 11 |
