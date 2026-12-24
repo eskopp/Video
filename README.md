@@ -27,7 +27,7 @@ make clean PROJECT=2026-12-24-supermoon
 - `preview` rendert 640×360 mit 8 Bildern/s nach `build/<projekt>/preview.mp4`.
 - `render` rendert 1920×1080 mit 24 Bildern/s nach `videos/<projekt>.mp4`.
 - `ENGINE=manim` wählt Manim (Standard: `blender`). Das Video heißt dann
-  `videos/<projekt>-manim.mp4`, die Vorschau `build/<projekt>/preview-manim.mp4`.
+  `videos/<projekt>-manim.mp4`, die Vorschau `build/<projekt>/preview-manim.mp4` (1280×720, 24 Bilder/s).
 - Ein abgebrochener Lauf wird fortgesetzt. Bilder, die neuer als der
   Szenencode sind, werden nicht neu gerendert.
 - Beim ersten Lauf werden die externen Ressourcen geladen und per SHA-256

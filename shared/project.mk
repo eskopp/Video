@@ -15,11 +15,11 @@ assets:
 	@python3 $(ROOT)/scripts/fetch_assets.py assets/downloads.json
 
 ifeq ($(ENGINE),manim)
-preview: assets
-	$(MANIM) --resolution 640,360 --frame_rate 8
-	cp $(BUILD)/manim/videos/film_manim/360p8/film.mp4 $(BUILD)/preview-manim.mp4
+preview:
+	$(MANIM) --resolution 1280,720 --frame_rate 24
+	cp $(BUILD)/manim/videos/film_manim/720p24/film.mp4 $(BUILD)/preview-manim.mp4
 
-render: assets
+render:
 	$(MANIM) --resolution 1920,1080 --frame_rate 24
 	cp $(BUILD)/manim/videos/film_manim/1080p24/film.mp4 $(ROOT)/videos/$(NAME)-manim.mp4
 else ifeq ($(ENGINE),blender)
