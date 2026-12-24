@@ -37,8 +37,9 @@ def configure(scene, mode):
 
 
 def newest_source(project):
-    folders = [ROOT / "shared" / "blender", ROOT / "projects" / project / "scenes"]
-    return max(p.stat().st_mtime for f in folders for p in f.glob("*.py"))
+    sources = list((ROOT / "shared" / "blender").glob("*.py"))
+    sources.append(ROOT / "projects" / project / "scenes" / "film.py")
+    return max(path.stat().st_mtime for path in sources)
 
 
 def main():

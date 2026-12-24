@@ -9,6 +9,7 @@ help:
 	@echo "make preview PROJECT=<name>  Vorschau nach build/ rendern"
 	@echo "make render PROJECT=<name>   finales Video nach videos/ rendern"
 	@echo "make clean PROJECT=<name>    temporäre Renderdateien entfernen"
+	@echo "ENGINE=blender|manim         Render-Engine, Standard: blender"
 
 list:
 	@printf '%s\n' $(PROJECTS)

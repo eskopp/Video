@@ -24,7 +24,7 @@ def tracked_files():
 def main():
     errors = [
         f"Programm fehlt: {tool}"
-        for tool in ("blender", "ffmpeg", "git", "make")
+        for tool in ("blender", "manim", "latex", "dvisvgm", "ffmpeg", "git", "make")
         if not shutil.which(tool)
     ]
     errors += [
