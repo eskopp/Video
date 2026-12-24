@@ -4,11 +4,13 @@ Wissenschaftliche Kurzvideos mit Blender (und bei Bedarf Manim).
 
 ## Installation
 
-Benötigt werden GNU Make, Python 3, Blender 5.x und FFmpeg, für das Rendern
-außerdem eine GPU mit Vulkan oder OpenGL (EEVEE).
+Benötigt werden GNU Make, Python 3 und FFmpeg. Für die Blender-Version Blender
+5.x und eine GPU mit Vulkan oder OpenGL (EEVEE), für die Manim-Version Manim
+Community 0.22 und LaTeX (`latex`, `dvisvgm`).
 
 ```sh
-sudo pacman -S make python blender ffmpeg
+sudo pacman -S make python blender ffmpeg texlive-basic texlive-latexextra texlive-binextra
+pipx install manim
 ```
 
 ## Bedienung
@@ -24,6 +26,8 @@ make clean PROJECT=2026-12-24-supermoon
 
 - `preview` rendert 640×360 mit 8 Bildern/s nach `build/<projekt>/preview.mp4`.
 - `render` rendert 1920×1080 mit 24 Bildern/s nach `videos/<projekt>.mp4`.
+- `ENGINE=manim` wählt Manim (Standard: `blender`). Das Video heißt dann
+  `videos/<projekt>-manim.mp4`, die Vorschau `build/<projekt>/preview-manim.mp4`.
 - Ein abgebrochener Lauf wird fortgesetzt. Bilder, die neuer als der
   Szenencode sind, werden nicht neu gerendert.
 - Beim ersten Lauf werden die externen Ressourcen geladen und per SHA-256

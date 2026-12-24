@@ -1,3 +1,5 @@
 # Manim
 
-Platz für wiederverwendbare Manim-Bausteine. Noch nutzt kein Projekt Manim.
+`astro.py`: beleuchtete Kugeln aus Texturkarten (`moon`, `earth`), Sterne,
+Beschriftungen und Tangenten für Schattenkegel. Die Makefiles setzen den
+`PYTHONPATH` auf diesen Ordner.

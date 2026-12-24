@@ -8,15 +8,15 @@ from manim import Dot, ImageMobject, Text, VGroup
 from PIL import Image
 
 DOWNLOADS = Path(__file__).resolve().parents[1] / "assets" / "downloads"
-BLUE = "#58a6e0"
-GOLD = "#f2b447"
-RED = "#8c2f1b"
-GREY = "#8b93a1"
+SKY = "#58a6e0"
+AMBER = "#f2b447"
+SHADOW = "#8c2f1b"
+MUTED = "#8b93a1"
 
 
 def label(text, size=28, color="#dfe3e8"):
     # Pango kerns badly at small sizes, so render large and scale down.
-    return Text(text, font_size=size * 4, color=color, line_spacing=0.6).scale(0.25)
+    return Text(text, font_size=48, color=color, line_spacing=0.6).scale(size / 48)
 
 
 def stars(count=260, seed=7):
@@ -61,8 +61,8 @@ def globe(texture, size=720, phase=0.0, longitude=0.0, relief=None, gain=1.0):
     normal_x, normal_y = x, y
     if relief:
         east, north = slopes(relief, 2048)
-        normal_x = x - east[row, column] * 0.004
-        normal_y = y - north[row, column] * 0.004
+        normal_x = x - east[row, column] * 0.0002
+        normal_y = y - north[row, column] * 0.0002
     incidence = np.clip(normal_x * np.sin(phase) + z * np.cos(phase), 0, None)
     # Lommel-Seeliger: a full moon has no darkened limb, unlike a matte ball.
     light = 2 * incidence / (incidence + z + 1e-6)

@@ -2,10 +2,15 @@
 
 Kurzdokumentation im Planetariumsstil, 110 Sekunden, 1920×1080, ohne Ton.
 
+Es gibt eine Blender- und eine Manim-Version.
+
 ```sh
-make preview PROJECT=2026-12-24-supermoon
 make render PROJECT=2026-12-24-supermoon
+make render PROJECT=2026-12-24-supermoon ENGINE=manim
 ```
 
-Der Sprechertext in [narration.md](narration.md) wird selbst eingesprochen.
+Ergebnisse: `videos/2026-12-24-supermoon.mp4` und
+`videos/2026-12-24-supermoon-manim.mp4`. Der Sprechertext wird selbst
+eingesprochen: [narration.md](narration.md) (Blender),
+[narration-manim.md](narration-manim.md) (Manim).
 Ablauf: [storyboard.md](storyboard.md), Belege: [sources.md](sources.md).

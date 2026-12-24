@@ -32,6 +32,19 @@ Vollmonde neu.
 - Begriff „Supermoon“ (Richard Nolle, 1979): <https://en.wikipedia.org/wiki/Supermoon>
 - Mondbahn, Neigung und Mondtäuschung: <https://science.nasa.gov/moon/>
 
+## Zusätzlich in der Manim-Version
+
+| Angabe | Wert | Herleitung |
+|---|---|---|
+| Große Halbachse, Exzentrizität | 381 524 km, 0,065 | aus 356 648 und 406 400 km |
+| Winkeldurchmesser | 33,5' und 29,4' | 2·arcsin(1737,4 km / d), von der Erdmitte |
+| Kernschatten, Halbschatten in Mondentfernung | rund 4 700 und 8 100 km Radius | Strahlensatz, Sonnenradius 695 700 km, Sonnenabstand 147,2 Mio. km |
+| Abstand hoch / am Horizont | 350 400 / 356 700 km | d − R und √(d² − R²), R = 6 371 km |
+
+Die Vergrößerung des Schattens durch die Erdatmosphäre (rund 2 %) fehlt. In der
+Bahnansicht sind Erde und Mond hier achtfach vergrößert. Das Schema des
+Schattenkegels ist nicht maßstäblich, der Querschnitt danach schon.
+
 ## Vereinfachungen im Bild
 
 - Die Bahn ist als feste Ellipse gezeichnet. Die Sonne verformt sie laufend.
