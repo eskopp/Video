@@ -1,5 +1,8 @@
 # Blender oder Manim?
 
+Der Vergleich gilt für die erste Manim-Version mit Texturen (PR #2). Die reine
+Manim-Version hat eine andere Bildsprache.
+
 Gemessen am 24. Dezember 2026 auf demselben Rechner (14 Threads, Intel-Arc-iGPU).
 Die Bewertungen zu Bild und Didaktik sind eine Einschätzung aus Einzelbildern.
 

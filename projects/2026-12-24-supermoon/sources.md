@@ -41,9 +41,10 @@ Vollmonde neu.
 | Kernschatten, Halbschatten in Mondentfernung | rund 4 700 und 8 100 km Radius | Strahlensatz, Sonnenradius 695 700 km, Sonnenabstand 147,2 Mio. km |
 | Abstand hoch / am Horizont | 350 400 / 356 700 km | d − R und √(d² − R²), R = 6 371 km |
 
-Die Vergrößerung des Schattens durch die Erdatmosphäre (rund 2 %) fehlt. In der
-Bahnansicht sind Erde und Mond hier achtfach vergrößert. Das Schema des
-Schattenkegels ist nicht maßstäblich, der Querschnitt danach schon.
+Die Vergrößerung des Schattens durch die Erdatmosphäre (rund 2 %) fehlt. Die
+Ellipse mit e = 0,6, das Schema des Schattenkegels, der Mondradius im Sehwinkel
+und der Winkel β im Dreieck sind überzeichnet und im Bild so benannt. Der
+Querschnitt durch den Schatten ist maßstäblich.
 
 ## Vereinfachungen im Bild
 

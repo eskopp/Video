@@ -9,35 +9,34 @@ der Weihnachts-Supermond.
 
 ## 0:12 – Vollmond
 
-Am 24. Dezember um 2 Uhr 28 stehen sich Sonne und Mond am Himmel gegenüber.
-Dann ist Vollmond. Zwischen den Mittelpunkten von Erde und Mond liegen in diesem
-Moment rund 356 700 Kilometer.
+Der Mond umkreist die Erde. Je weiter sich der Winkel zwischen Sonne, Erde und
+Mond öffnet, desto mehr sehen wir von seiner beleuchteten Seite. Bei 180 Grad
+ist Vollmond, diesmal am 24. Dezember um 2 Uhr 28.
 
 ## 0:30 – Die Bahn
 
-Der Mond umkreist die Erde nicht auf einem exakten Kreis, sondern auf einer
-Ellipse. Mal ist er uns näher, mal ferner. Den erdnächsten Punkt nennt man
-Perigäum. Ihn erreicht der Mond diesmal nur etwa sieben Stunden nach Vollmond.
-Fallen beide Ereignisse so dicht zusammen, sprechen wir von einem Supermond.
-Der Begriff stammt nicht aus der Astronomie, sondern von dem Astrologen Richard
-Nolle.
+Die Bahn ist eine Ellipse. Stark überzeichnet sieht man ihre Regel: Die Abstände
+zu den beiden Brennpunkten ergeben zusammen immer dieselbe Länge. In einem
+Brennpunkt steht die Erde. In Wirklichkeit ist die Bahn fast ein Kreis. Ihren
+erdnächsten Punkt, das Perigäum, erreicht der Mond nur sieben Stunden nach
+Vollmond.
 
-## 0:54 – Größenvergleich
+## 0:54 – Scheinbare Größe
 
-Ende Mai stand der Vollmond fast 50 000 Kilometer weiter entfernt. Gegenüber
-damals erscheint er jetzt 14 Prozent breiter und schickt uns rund 30 Prozent
-mehr Licht. Mit bloßem Auge ist das schwer zu erkennen. Näher war ein Vollmond
-zuletzt im Januar 2018.
+Wie groß uns der Mond erscheint, bestimmt der Sehwinkel. Sein halber Sinus ist
+Radius durch Abstand. Entfernt sich der Mond, wird der Winkel kleiner. Gegenüber
+dem Vollmond vom 31. Mai ist er jetzt 14 Prozent breiter. Seine Fläche wächst
+damit um rund 30 Prozent, und so viel mehr Licht schickt er uns.
 
 ## 1:14 – Keine Finsternis
 
-Bei Vollmond steht die Erde zwischen Sonne und Mond. Sie wirft einen Kernschatten
-und einen Halbschatten. Die Mondbahn ist aber um etwa 5 Grad geneigt. Diesmal
-zieht der Mond rund 24 000 Kilometer nördlich an der Schattenmitte vorbei. Für
-eine Finsternis dürften es höchstens rund 6 500 sein.
+Die Erde wirft einen Kernschatten und einen Halbschatten. Warum trifft er den
+Mond nicht? Die Mondbahn ist geneigt. Heute steht der Mond 3,9 Grad über der
+Ebene der Erdbahn, das sind rund 24 000 Kilometer. Für eine Finsternis müssten
+es weniger als 6 500 sein.
 
 ## 1:34 – Mondtäuschung
 
-Knapp über dem Horizont wirkt der Mond riesig. Dabei ist er dort sogar etwas
-weiter von uns entfernt als hoch am Himmel. Die Größe entsteht in unserem Kopf.
-Frohe Weihnachten!
+Knapp über dem Horizont wirkt der Mond riesig. Dabei ist er dort sogar weiter
+von uns entfernt als hoch am Himmel. Die Größe entsteht in unserem Kopf. Frohe
+Weihnachten!
