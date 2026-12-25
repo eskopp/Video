@@ -1,11 +1,15 @@
 NAME := $(notdir $(CURDIR))
 ROOT := $(abspath ../..)
 QUALITY ?= l
-SCENE := OrbitalTest
+CHAPTER ?=
+OUTPUT := $(NAME)-q$(QUALITY)$(if $(CHAPTER),-kapitel$(CHAPTER))
 
-.PHONY: render
+.PHONY: render check
 
-render:
-	PYTHONPATH=$(ROOT)/shared/manim manim -q$(QUALITY) --media_dir $(ROOT)/build/$(NAME) -o $(NAME)-q$(QUALITY) orbital_test.py $(SCENE)
+check:
+	python3 check_physics.py
+
+render: check
+	CHAPTER=$(CHAPTER) PYTHONPATH=$(ROOT)/shared/manim:$(CURDIR) manim -q$(QUALITY) --disable_caching --media_dir $(ROOT)/build/$(NAME) -o $(OUTPUT) film.py Film
 	mkdir -p $(ROOT)/videos
-	cp "$$(find $(ROOT)/build/$(NAME)/videos -name $(NAME)-q$(QUALITY).mp4 -printf "%T@ %p\n" | sort -n | tail -1 | cut -d" " -f2-)" $(ROOT)/videos/
+	cp "$$(find $(ROOT)/build/$(NAME)/videos -name $(OUTPUT).mp4 -printf "%T@ %p\n" | sort -n | tail -1 | cut -d" " -f2-)" $(ROOT)/videos/

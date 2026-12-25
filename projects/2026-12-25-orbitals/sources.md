@@ -1,13 +1,20 @@
 # Quellen
 
-- Grundzustand: psi_100(r) = exp(-r/a0) / sqrt(pi a0^3). Griffiths,
-  Introduction to Quantum Mechanics, Abschnitt 4.2.
-- Bohrscher Radius a0 = 5,29177e-11 m (CODATA 2022). Im Bild nur als
-  Längeneinheit verwendet.
-- 90-%-Radius: 1 - exp(-2x)(1 + 2x + 2x^2) = 0,9 mit x = r/a0 ergibt x = 2,661
-  (numerisch gelöst).
-- Punkte im Schnitt: Flächendichte proportional exp(-2r/a0), also Radius
-  Gamma(2, a0/2). Punkte im Raum: Radius Gamma(3, a0/2).
-- Bildausschnitt: Im Schnitt werden Punkte jenseits von 2,70 a0 nicht
-  gezeichnet (rund 3 %), im Raum jenseits von 3,39 a0 (rund 3,5 %), damit
-  sie nicht durch die Schrift laufen.
+Lehrbuchwerte; `check_physics.py` prüft die im Film verwendeten Zahlen bei jedem
+Rendern.
+
+- Wellenfunktionen R_nl und Kugelflächenfunktionen des Wasserstoffatoms:
+  Griffiths, Introduction to Quantum Mechanics, Abschnitte 4.1 bis 4.3.
+- Bornsche Deutung: M. Born, Z. Phys. 37, 863 (1926).
+- Bohrscher Radius a0 = 5,29177e-11 m, E_1 = -13,6 eV (CODATA 2022).
+- Sturzzeit des klassischen Elektrons, rund 1,6e-11 s: Larmor-Formel,
+  t = a0^3 / (4 r_e^2 c) mit r_e = 2,818e-15 m.
+- Energieabschätzung mit p ~ hbar/r: Größenordnungsargument. Dass es genau a0
+  trifft, liegt an dieser Wahl.
+- Lokale Energie von exp(-r/a) in Hartree: -1/(2 a^2) + (1/a - 1)/r.
+- 90-%-Radius 2,661 a0; r_max = a0; <r> = 1,5 a0.
+- Knoten: 2s bei 2 a0; 3s bei 1,90 und 7,10 a0; 3p bei 6 a0; d_z2 Kegel bei
+  54,7 und 125,3 Grad.
+- Punktwolken: Stichproben aus |psi|^2. Die äußersten 4 % bestimmen den
+  Bildmaßstab, Punkte weit außerhalb werden nicht gezeichnet. Jedes Orbital hat
+  seinen eigenen Maßstab.

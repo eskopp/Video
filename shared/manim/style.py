@@ -23,3 +23,7 @@ def label(text, color=TEXT, size=LABEL_SIZE):
 
 def caption(text):
     return label(text, size=CAPTION_SIZE).to_edge(DOWN, buff=0.35)
+
+
+PHASE_PLUS = ELECTRON
+PHASE_MINUS = "#d68cf0"
