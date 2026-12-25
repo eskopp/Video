@@ -8,6 +8,6 @@
   (numerisch gelöst).
 - Punkte im Schnitt: Flächendichte proportional exp(-2r/a0), also Radius
   Gamma(2, a0/2). Punkte im Raum: Radius Gamma(3, a0/2).
-- Bildausschnitt: Punkte mit Abstand über 3,0 Bildeinheiten (3,16 a0) werden
-  nicht gezeichnet, damit sie nicht durch die Schrift laufen. Im Schnitt sind
-  das rund 1 %, im Raum rund 5 % der Punkte.
+- Bildausschnitt: Im Schnitt werden Punkte jenseits von 2,70 a0 nicht
+  gezeichnet (rund 3 %), im Raum jenseits von 3,39 a0 (rund 3,5 %), damit
+  sie nicht durch die Schrift laufen.
