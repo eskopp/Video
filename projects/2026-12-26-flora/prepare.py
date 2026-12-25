@@ -6,6 +6,7 @@ import geopandas as gpd
 import pandas as pd
 
 from paths import DATA, MAPS
+from species_lists import classify
 
 TIME_FORMAT = "%Y-%m-%dT%H_%M_%SZ"
 
@@ -80,6 +81,15 @@ def prepare(export):
 
     DATA.mkdir(parents=True, exist_ok=True)
     obs.sort_values("time").to_csv(DATA / "observations.csv", index=False)
+    year = obs[obs.time.dt.year == obs.time.dt.year.max()].dropna(subset=["species"])
+    lists = classify(sorted(year.species.unique()))
+    lists.to_csv(DATA / "species.csv", index=False)
+    german = lists[lists.species.isin(year[year.country == "Deutschland"].species)]
+    report += [
+        f"Arten in Deutschland im letzten Jahr: {len(german)}",
+        f"davon in der Roten Liste gefunden: {german.category.notna().sum()}",
+        f"davon besonders geschützt: {german.protected.sum()}",
+    ]
     (DATA / "report.md").write_text("\n".join(report) + "\n")
     print("\n".join(report))
 

@@ -3,5 +3,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = ROOT / "build" / HERE.name / "data"
-MAPS = ROOT / "shared" / "assets" / "downloads" / "naturalearth"
+DOWNLOADS = ROOT / "shared" / "assets" / "downloads"
+MAPS = DOWNLOADS / "naturalearth"
 LOCAL = HERE / "local"

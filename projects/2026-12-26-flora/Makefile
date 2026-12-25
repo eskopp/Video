@@ -15,7 +15,7 @@ $(STAMP): requirements.txt
 	touch $(STAMP)
 
 data: $(STAMP)
-	$(PYTHON) fetch_maps.py
+	$(PYTHON) fetch_data.py
 	FLORA_DIR=$(FLORA_DIR) $(PYTHON) prepare.py
 
 render: data

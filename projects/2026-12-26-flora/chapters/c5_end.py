@@ -27,6 +27,7 @@ def play(scene):
     period.move_to([0, -1.2, 0])
     credits = VGroup(
         tex("Daten: Flora Incognita. Karte: Natural Earth.", 24, MUTED),
+        tex("Rote Liste: BfN 2018. Schutz: Bundesartenschutzverordnung.", 24, MUTED),
         tex("Musik: Underwater Theme, Cleyton Kauffman (CC0)", 24, MUTED),
     ).arrange(DOWN, buff=0.15)
     credits.move_to([0, -3.1, 0])

@@ -33,7 +33,7 @@ von Natural Earth sind erlaubt.
 - Fotos vor der Verwendung ansehen: keine Personen, Finger oder Kennzeichen.
 - Veröffentlichung nur nach Eriks Freigabe.
 - Ausnahme zum Tonverbot: dezente Musik unter CC0, Quelle in `sources.md`.
-- Kurz halten: höchstens 90 Sekunden, Ergebnisse zusammenfassen statt jeden
+- Kurz halten: höchstens 2 Minuten, Ergebnisse zusammenfassen statt jeden
   Datenpunkt einzeln zu erzählen.
 
 ## Ablauf
