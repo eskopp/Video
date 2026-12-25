@@ -1,0 +1,10 @@
+build/
+videos/
+media/
+__pycache__/
+*.pyc
+*.swp
+*~
+.claude/
+shared/assets/downloads/
+.venv/
