@@ -1,7 +1,7 @@
 # Quellen
 
-Lehrbuchwerte; `check_physics.py` prüft die im Film verwendeten Zahlen bei jedem
-Rendern.
+Lehrbuchwerte; `check_physics.py` prüft bei jedem Rendern Normierung, Knotenradien,
+90-%-Radius, r_max, <r> und die lokale Energie des Grundzustands.
 
 - Wellenfunktionen R_nl und Kugelflächenfunktionen des Wasserstoffatoms:
   Griffiths, Introduction to Quantum Mechanics, Abschnitte 4.1 bis 4.3.
