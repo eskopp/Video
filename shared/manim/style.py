@@ -27,3 +27,10 @@ def caption(text):
 
 PHASE_PLUS = ELECTRON
 PHASE_MINUS = "#d68cf0"
+
+LAND = "#1e2e25"
+BORDER = "#6f9280"
+BORDER_FINE = "#33473c"
+PLANT = "#62b375"
+PLANT_NEW = "#e2f57a"
+MUTED = "#9aa89f"

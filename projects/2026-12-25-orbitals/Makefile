@@ -5,7 +5,10 @@ CHAPTER ?=
 OUTPUT := $(NAME)-q$(QUALITY)$(if $(CHAPTER),-kapitel$(CHAPTER))
 PYTHON := $(ROOT)/.venv/bin/python
 
-.PHONY: render check
+.PHONY: render check final
+
+final:
+	$(MAKE) render QUALITY=h
 
 check:
 	$(PYTHON) check_physics.py
