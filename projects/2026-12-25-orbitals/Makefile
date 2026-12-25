@@ -20,3 +20,10 @@ $(PYTHON):
 	$(PYTHON) -m pip install -q -r requirements.txt
 
 check: | $(PYTHON)
+
+showcase: check
+	PYTHONPATH=$(ROOT)/shared/manim:$(CURDIR) $(PYTHON) -m manim -qm --disable_caching --media_dir $(ROOT)/build/$(NAME) -o $(NAME)-orbitalkoerper showcase.py Showcase
+	mkdir -p $(ROOT)/videos
+	cp $(ROOT)/build/$(NAME)/videos/showcase/720p30/$(NAME)-orbitalkoerper.mp4 $(ROOT)/videos/
+
+.PHONY: showcase
