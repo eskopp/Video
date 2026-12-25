@@ -54,13 +54,13 @@
 
 **2:27** Irgendwo muss das Elektron sein. Summiert man über den ganzen Raum, muss genau eins herauskommen. Diese Bedingung legt den Faktor N fest.
 
-**2:36** Damit ist die Wellenfunktion des Grundzustands vollständig bestimmt.
+**2:37** Damit ist die Wellenfunktion des Grundzustands vollständig bestimmt.
 
 ## 4. Das 1s-Orbital entsteht
 
-**2:40** Was würden wir messen? Wir bestimmen den Ort, jedes Mal an einem neuen, gleich präparierten Atom.
+**2:41** Was würden wir messen? Wir bestimmen den Ort, jedes Mal an einem neuen, gleich präparierten Atom.
 
-**2:47** Kein Punkt zeigt eine Bahn. Erst viele Punkte zusammen ergeben ein Muster.
+**2:48** Kein Punkt zeigt eine Bahn. Erst viele Punkte zusammen ergeben ein Muster.
 
 **2:53** Die Punktdichte folgt genau dem Betragsquadrat.
 
@@ -90,7 +90,7 @@
 
 **4:27** Die Gleichung hat viele weitere Lösungen, jede mit drei Quantenzahlen, in Abstands- und Richtungsteil.
 
-**4:34** Die Hauptquantenzahl n bestimmt die Größe. Zwei s ist wie eins s eine Kugel, aber viel größer. Innen verbirgt sich eine zweite Schale.
+**4:35** Die Hauptquantenzahl n bestimmt die Größe. Zwei s ist wie eins s eine Kugel, aber viel größer. Innen verbirgt sich eine zweite Schale.
 
 **4:45** Mit l gleich eins entstehen die p Orbitale, geformt wie Hanteln. Die Farben zeigen das Vorzeichen der Wellenfunktion, nicht die Ladung.
 
@@ -122,10 +122,10 @@
 
 **6:14** Fassen wir zusammen. Das Elektron läuft auf keiner Bahn. Seinen Zustand beschreibt eine Wellenfunktion, ein Orbital.
 
-**6:22** Geordnet nach den Quantenzahlen wird daraus eine Familie. Nach unten wachsen die Orbitale, nach rechts werden ihre Formen reicher.
+**6:21** Geordnet nach den Quantenzahlen wird daraus eine Familie. Nach unten wachsen die Orbitale, nach rechts werden ihre Formen reicher.
 
 **6:30** Im Wasserstoffatom hängt die Energie nur von n ab. In Atomen mit mehreren Elektronen spalten s, p und d auf, und genau das prägt das Periodensystem.
 
-**6:42** Das Betragsquadrat der Wellenfunktion sagt uns, wo Messungen das Elektron finden. Nicht, wie es dorthin gekommen ist.
+**6:41** Das Betragsquadrat der Wellenfunktion sagt uns, wo Messungen das Elektron finden. Nicht, wie es dorthin gekommen ist.
 
 Gesamtlänge: 6:53
