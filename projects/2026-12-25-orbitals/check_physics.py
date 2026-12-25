@@ -1,5 +1,6 @@
 import numpy as np
 
+from isosurface import surface
 from physics import RADIAL, radial_density
 
 r = np.linspace(1e-4, 80, 400000)
@@ -25,5 +26,8 @@ u = r * wave
 x = slice(1000, 40000)
 local = (-0.5 * np.gradient(np.gradient(u, dr), dr) / u - 1 / r)[x]
 assert np.allclose(local, -0.5, atol=1e-3)
+
+vertices = surface("1s", 0.9, 64)[0]
+assert np.allclose(np.linalg.norm(vertices, axis=1), 2.661, atol=0.05)
 
 print("Physik geprüft")

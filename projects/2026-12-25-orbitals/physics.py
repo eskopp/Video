@@ -11,6 +11,7 @@ RADIAL = {
     "3s": lambda r: 2 / (81 * SQRT(3)) * (27 - 18 * r + 2 * r**2) * np.exp(-r / 3),
     "3p": lambda r: 4 / (81 * SQRT(6)) * (6 * r - r**2) * np.exp(-r / 3),
     "3d": lambda r: 4 / (81 * SQRT(30)) * r**2 * np.exp(-r / 3),
+    "4f": lambda r: r**3 * np.exp(-r / 4) / (768 * SQRT(35)),
 }
 
 # Unnormalised angular parts on the unit sphere.
@@ -24,6 +25,13 @@ ANGULAR = {
     "yz": lambda x, y, z: y * z,
     "x2y2": lambda x, y, z: x**2 - y**2,
     "z2": lambda x, y, z: 3 * z**2 - 1,
+    "z3": lambda x, y, z: z * (5 * z**2 - 3),
+    "xz2": lambda x, y, z: x * (5 * z**2 - 1),
+    "yz2": lambda x, y, z: y * (5 * z**2 - 1),
+    "zx2y2": lambda x, y, z: z * (x**2 - y**2),
+    "xyz": lambda x, y, z: x * y * z,
+    "x3": lambda x, y, z: x * (x**2 - 3 * y**2),
+    "y3": lambda x, y, z: y * (3 * x**2 - y**2),
 }
 
 
@@ -48,7 +56,7 @@ def sample(name, count, seed=1):
     rng = np.random.default_rng(seed)
     shell, angular = split(name)
 
-    r_grid = np.linspace(0, 40, 8000)
+    r_grid = np.linspace(0, 60, 12000)
     cumulative = np.cumsum(radial_density(shell, r_grid))
     r = np.interp(rng.random(count), cumulative / cumulative[-1], r_grid)
 

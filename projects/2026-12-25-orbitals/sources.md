@@ -15,6 +15,10 @@ Lehrbuchwerte; `check_physics.py` prüft bei jedem Rendern Normierung, Knotenrad
 - 90-%-Radius 2,661 a0; r_max = a0; <r> = 1,5 a0.
 - Knoten: 2s bei 2 a0; 3s bei 1,90 und 7,10 a0; 3p bei 6 a0; d_z2 Kegel bei
   54,7 und 125,3 Grad.
-- Punktwolken: Stichproben aus |psi|^2. Die äußersten 4 % bestimmen den
-  Bildmaßstab, Punkte weit außerhalb werden nicht gezeichnet. Jedes Orbital hat
-  seinen eigenen Maßstab.
+- Punktwolken (nur in Kapitel 4): Stichproben aus |psi|^2.
+- Orbitalkörper: Flächen mit konstantem |psi|^2, die 90 % der
+  Wahrscheinlichkeit umschließen, per Marching Cubes aus den Wellenfunktionen
+  (auch 4f). Schnitte: dieselbe Fläche in der x-z-Ebene als feine Konturen.
+  Jedes Orbital ist auf die Bildgröße skaliert, die Größen sind nicht
+  vergleichbar.
+- Die sieben reellen f-Orbitale in der allgemeinen (nicht kubischen) Wahl.

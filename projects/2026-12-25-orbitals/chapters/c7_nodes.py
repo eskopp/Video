@@ -1,7 +1,8 @@
 import numpy as np
 from manim import *
 
-from common import Cloud, Graph, math, text
+from body import CrossSection, OrbitalBody
+from common import Graph, math, text
 from physics import RADIAL
 from style import *
 
@@ -9,28 +10,14 @@ TITLE = "Radiale und winkelabhängige Knoten"
 CENTER = np.array([-3.6, 0.2, 0])
 
 
-def build_cloud():
-    cloud = Cloud.orbital("3dz2", 3.0)
-    cloud.tilt = 0.35
-    cloud.start_spinning()
-    return cloud
+def build_body():
+    return OrbitalBody("4fy3", radius=3.0, tilt=0.4)
 
 
 def play(scene):
-    cloud = scene.take("cloud", build_cloud)
-    nucleus = scene.take("nucleus", lambda: Dot(radius=0.12, color=NUCLEUS))
-    name = scene.take("name", lambda: math("3d_{z^2}", size=80).to_corner(UL))
-
-    def show(orbital, label, **view):
-        nonlocal name
-        new = math(label, size=80).to_corner(UL)
-        cloud.clear_updaters()
-        scene.play(
-            cloud.morph(orbital, 3.0, **view),
-            ReplacementTransform(name, new),
-            run_time=1.8,
-        )
-        name = new
+    body = scene.take("body", build_body)
+    nucleus = Dot(CENTER, radius=0.1, color=NUCLEUS)
+    name = scene.take("name", lambda: math("4f", size=80).to_corner(UL))
 
     def radial_graph(shell, x_max, ticks):
         peak = max(abs(RADIAL[shell](x)) for x in np.linspace(1, x_max, 200))
@@ -50,7 +37,7 @@ def play(scene):
         )
 
     def node_circles(radii):
-        scale = cloud.radius / cloud.extent
+        scale = body.radius / body.extent
         return VGroup(
             *[
                 DashedVMobject(
@@ -61,42 +48,29 @@ def play(scene):
             ]
         )
 
+    def cut(orbital, label):
+        nonlocal body, name
+        new = CrossSection(orbital, radius=2.9, center=CENTER)
+        text_label = math(label, size=80).to_corner(UL)
+        scene.remove(nucleus)
+        scene.play(FadeOut(body, name), run_time=0.5)
+        scene.play(FadeIn(new, text_label), run_time=0.9)
+        scene.remove(body)
+        scene.add(nucleus)
+        body, name = new, text_label
+
     graph, curve = radial_graph("2s", 14, [2, 6, 10])
+    note = text(r"Schnitt durch den Kern", 32, CLASSICAL).to_edge(DOWN, buff=0.3)
     with scene.say(
         "Stellen, an denen eine Welle null ist, heißen Knoten. Im Raum sind das Flächen."
     ):
-        cloud.clear_updaters()
-        cloud.yaw %= TAU
-        scene.play(cloud.change(center_point=CENTER), nucleus.animate.move_to(CENTER))
-        show("2s", "2s", tilt=0, yaw=0)
+        cut("2s", "2s")
+        scene.play(FadeIn(note))
 
-    # A projection would hide the node, so show only a thin slice.
-    def slice_of(orbital):
-        xyz, signs, extent = Cloud.data(orbital, 60000)
-        thin = np.abs(xyz[:, 1]) < extent * 0.04
-        return xyz[thin][:2400], signs[thin][:2400], extent
-
-    def cut(orbital, label):
-        nonlocal name
-        xyz, signs, extent = slice_of(orbital)
-        xyz = np.resize(xyz, cloud.xyz.shape)
-        signs = np.resize(signs, len(cloud.xyz))
-        new = math(label, size=80).to_corner(UL)
-        scene.play(
-            cloud.change(
-                xyz=xyz, rgb=Cloud.colors(signs), extent=extent, tilt=0, yaw=0
-            ),
-            ReplacementTransform(name, new),
-            run_time=1.8,
-        )
-        name = new
-
-    note = text(r"Schnitt durch den Kern", 32, CLASSICAL).to_edge(DOWN, buff=0.3)
     with scene.say(
         "Im Schnitt durch zwei s liegt zwischen positiv und negativ eine Kugelschale."
     ):
-        cut("2s", "2s")
-        scene.play(FadeIn(note, graph), Create(curve))
+        scene.play(FadeIn(graph), Create(curve))
         dots = node_dots(graph, [2])
         circles = node_circles([2])
         scene.play(Create(circles), FadeIn(dots))
@@ -162,7 +136,8 @@ def play(scene):
         r"3p:\quad 1 \text{ Kugel } (r = 6a_0) + 1 \text{ Ebene} = 2",
         size=42,
         color=DENSITY,
-    ).move_to([3.6, -1.8, 0])
+    )
+    example.scale_to_fit_width(6).move_to([3.6, -1.8, 0])
     with scene.say("Beim drei p Orbital sind das eine Kugelschale und eine Ebene."):
         cut("3pz", "3p_z")
         marks = VGroup(node_circles([6]), plane(RIGHT))
@@ -170,4 +145,4 @@ def play(scene):
         scene.wait(1)
 
     scene.play(FadeOut(marks, rule, example))
-    scene.stage.update(cloud=cloud, nucleus=nucleus, name=name)
+    scene.stage.update(body=body, nucleus=nucleus, name=name)

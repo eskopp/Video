@@ -1,7 +1,8 @@
 import numpy as np
 from manim import *
 
-from common import Cloud, Graph, math, text
+from body import CrossSection, OrbitalBody
+from common import Graph, math, text
 from physics import radial_density
 from style import *
 
@@ -9,17 +10,17 @@ TITLE = "Die radiale Wahrscheinlichkeitsverteilung"
 CENTER = np.array([-3.7, 0.2, 0])
 
 
-def build_cloud():
-    cloud = Cloud.orbital("1s", 3.2)
-    cloud.tilt = 0.35
-    cloud.start_spinning()
-    return cloud
+def build_body():
+    return OrbitalBody("1s", radius=3.0, tilt=0.45)
 
 
 def play(scene):
-    cloud = scene.take("cloud", build_cloud)
-    nucleus = scene.take("nucleus", lambda: Dot(radius=0.12, color=NUCLEUS))
-    scale = 3.0 / cloud.extent
+    body = scene.take("body", build_body)
+    names = scene.take("names", body.axis_names)
+    label = scene.take("name", lambda: math("1s", size=80).to_corner(UL))
+    cut = CrossSection("1s", radius=3.0, center=CENTER)
+    nucleus = Dot(CENTER, radius=0.12, color=NUCLEUS)
+    scale = cut.radius / cut.extent
 
     graph = Graph(
         5, (0, 1.2), 5.5, 3.6, (0.4, -1.6), "r/a_0", r"r^2,\;|\psi|^2,\;P(r)", [1, 2, 3]
@@ -40,13 +41,16 @@ def play(scene):
         "Eine andere Frage: In welchem Abstand vom Kern finden wir das Elektron "
         "am häufigsten? Die Dichte ist am Kern am größten. Also ganz innen?"
     ):
-        cloud.clear_updaters()
+        body.clear_updaters()
+        names.clear_updaters()
         scene.play(
-            cloud.change(center_point=CENTER, radius=3.0, brightness=0.55),
-            nucleus.animate.move_to(CENTER),
+            FadeOut(names, label),
+            body.change(center_point=CENTER, opacity=0, yaw=0, tilt=0),
+            FadeIn(cut),
             FadeIn(graph),
         )
-        cloud.start_spinning()
+        scene.remove(body)
+        scene.add(nucleus)
         ring = always_redraw(shell)
         scene.play(FadeIn(ring))
         scene.play(r.animate.set_value(2.4), run_time=2.5)
@@ -122,13 +126,18 @@ def play(scene):
         scene.play(Create(mean), Write(value), r.animate.set_value(1.5))
 
     ring.clear_updaters()
-    cloud.clear_updaters()
     scene.play(
         FadeOut(ring, graph, square, falling, total, drop, result, mean, value),
-        FadeOut(volume, derivative),
+        FadeOut(volume, derivative, nucleus),
     )
+    body = scene.body("1s", radius=3.0, tilt=0.45)
+    label = math("1s", size=80).to_corner(UL)
+    names = body.axis_names()
     scene.play(
-        cloud.change(center_point=ORIGIN, radius=3.0, brightness=0.9),
-        nucleus.animate.move_to(ORIGIN),
+        FadeOut(cut),
+        body.change(opacity=1),
+        FadeIn(names, label),
     )
-    cloud.start_spinning()
+    scene.remove(cut)
+    body.start_turning(0.35)
+    scene.stage.update(body=body, names=names, name=label)

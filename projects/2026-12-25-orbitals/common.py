@@ -3,6 +3,7 @@ from contextlib import contextmanager
 import numpy as np
 from manim import *
 
+from body import OrbitalBody, OrbitalCamera
 from physics import sample
 from style import *
 
@@ -76,11 +77,6 @@ class Cloud(PMobject):
         minus = color_to_rgb(PHASE_MINUS)
         return np.where(signs[:, None] < 0, minus, plus)
 
-    @classmethod
-    def orbital(cls, name, radius, count=2600, **kwargs):
-        xyz, signs, extent = cls.data(name, count)
-        return cls(xyz, signs, extent, radius, **kwargs)
-
     @staticmethod
     def data(name, count=2600):
         xyz, signs = sample(name, count)
@@ -129,23 +125,6 @@ class Cloud(PMobject):
 
         return UpdateFromAlphaFunc(self, update)
 
-    def morph(self, name, radius, **targets):
-        xyz, signs, extent = self.data(name, len(self.xyz))
-        return self.change(
-            xyz=xyz, rgb=self.colors(signs), extent=extent, radius=radius, **targets
-        )
-
-    def start_swaying(self, amplitude=0.25):
-        base = self.yaw
-        elapsed = [0.0]
-
-        def sway(cloud, dt):
-            elapsed[0] += dt
-            cloud.yaw = base + amplitude * np.sin(0.7 * elapsed[0])
-            cloud.redraw()
-
-        self.add_updater(sway)
-
     def start_spinning(self, speed=0.25):
         def spin(cloud, dt):
             cloud.yaw += speed * dt
@@ -155,6 +134,16 @@ class Cloud(PMobject):
 
 
 class FilmScene(Scene):
+    def __init__(self, **kwargs):
+        super().__init__(camera_class=OrbitalCamera, **kwargs)
+
+    def body(self, name, **kwargs):
+        """An invisible orbital body, ready to be faded or grown in."""
+        body = OrbitalBody(name, **kwargs)
+        body.opacity = 0
+        self.add(body)
+        return body
+
     def setup(self):
         self.stage = {}
         self.lines = []

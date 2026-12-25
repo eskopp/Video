@@ -3,6 +3,7 @@ from manim import *
 
 from chapters.c3_born import build_density_graph
 from common import Cloud, math, text
+from isosurface import surface
 from physics import sample_slice
 from style import *
 
@@ -10,31 +11,6 @@ TITLE = "Das 1s-Orbital entsteht"
 CENTER = np.array([-3.5, 0.2, 0])
 RADIUS = 3.0
 EXTENT = 3.2
-R90 = 2.661
-
-
-def sphere_rings(cloud):
-    angle = np.linspace(0, TAU, 80)
-    circle = R90 * np.column_stack([np.cos(angle), np.sin(angle), 0 * angle])
-    rings = [circle]
-    for k in range(3):
-        phi = k * PI / 3
-        rings.append(
-            R90
-            * np.column_stack(
-                [
-                    np.cos(angle) * np.cos(phi),
-                    np.cos(angle) * np.sin(phi),
-                    np.sin(angle),
-                ]
-            )
-        )
-    group = VGroup()
-    for points in rings:
-        ring = VMobject(color=DENSITY, stroke_width=THIN)
-        ring.set_points_as_corners(cloud.project(points))
-        group.add(ring)
-    return group
 
 
 def play(scene):
@@ -95,7 +71,7 @@ def play(scene):
 
     xyz, signs, extent = Cloud.data("1s", 2600)
     with scene.say(
-        "Im Raum entsteht eine Wolke ohne scharfen Rand: das eins s Orbital."
+        "Im Raum entsteht eine Wolke ohne scharfen Rand, die in alle Richtungen gleich aussieht."
     ):
         ring.clear_updaters()
         tracer.clear_updaters()
@@ -107,26 +83,60 @@ def play(scene):
                 rgb=Cloud.colors(signs[:2400]),
                 extent=extent,
                 radius=3.2,
-                brightness=0.85,
+                brightness=0.9,
                 tilt=0.35,
             ),
             nucleus.animate.move_to(ORIGIN),
             run_time=2.5,
         )
         cloud.start_spinning()
-        name = math(r"1s", size=72).to_corner(UL)
-        scene.play(FadeIn(name))
+
+    per_a0 = cloud.radius / cloud.extent
+    percent = ValueTracker(0.1)
+
+    def resize(body):
+        level = round(percent.get_value() * 50) / 50
+        body.set_mesh(surface("1s", level, 64))
+        body.radius = per_a0 * body.extent
+
+    body = scene.body("1s", probability=0.1, radius=1, axes=False, points=64)
+    resize(body)
+    scene.remove(cloud, nucleus)
+    scene.add(body, cloud)
+    readout = always_redraw(
+        lambda: math(
+            rf"P = {round(percent.get_value() * 100)}\,\%", size=60, color=DENSITY
+        ).to_corner(UR)
+    )
+    with scene.say(
+        "Nun verbinden wir die Punkte gleicher Dichte zu einer Fläche. Sie wächst, bis sie neunzig Prozent der Wahrscheinlichkeit umschließt."
+    ):
+        body.add_updater(resize)
+        scene.play(body.change(opacity=1), FadeIn(readout))
+        scene.play(percent.animate.set_value(0.9), run_time=5)
+        body.clear_updaters()
+        readout.clear_updaters()
+
+    with scene.say(
+        "Diese Fläche ist keine Wand und keine Grenze des Elektrons. Sie markiert nur den Bereich, in dem wir es mit neunzig Prozent Wahrscheinlichkeit finden. Auch außerhalb kann es gemessen werden."
+    ):
+        scene.play(cloud.change(shown=150), run_time=3)
+        scene.wait(3)
+        cloud.clear_updaters()
+        scene.play(cloud.change(shown=0), run_time=2)
+
+    scene.remove(cloud)
+    body.axes = True
+    body.start_turning(0.35)
+    names = body.axis_names()
+    label = math("1s", size=80).to_corner(UL)
+    with scene.say(
+        "Übrig bleibt der Körper, den man aus dem Chemieunterricht kennt: das eins s Orbital."
+    ):
+        scene.play(
+            body.change(radius=3.0, tilt=0.45), FadeIn(names, label), FadeOut(readout)
+        )
         scene.wait(2)
 
-    with scene.say("Diese Grenzkugel enthält neunzig Prozent der Wahrscheinlichkeit."):
-        rings = always_redraw(lambda: sphere_rings(cloud))
-        value = math(r"P(r < 2{,}66\,a_0) = 90\,\%", size=44, color=DENSITY).to_edge(
-            DOWN, buff=0.3
-        )
-        scene.play(FadeIn(rings), Write(value))
-        scene.wait(3)
-
-    rings.clear_updaters()
-    scene.play(FadeOut(rings, value, name))
     scene.stage.clear()
-    scene.stage.update(cloud=cloud, nucleus=nucleus)
+    scene.stage.update(body=body, names=names, name=label)

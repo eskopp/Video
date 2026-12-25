@@ -8,14 +8,16 @@
 
 | Start | Kapitel | Bild | Übergabe |
 |-------|---------|------|----------|
-| 0:00 | Klassisches Modell | Bahn, Strahlung, Spirale, Energieabschätzung | Kern |
-| 0:58 | Schrödingergleichung | Ansatz exp(-r/a), Kurve wird bei a = a0 flach | Diagramm |
-| 1:53 | Born | psi wird zu psi^2, Normierung | Diagramm |
-| 2:31 | 1s-Orbital | Messpunkte im Schnitt, dann Wolke und 90-%-Kugel | Wolke |
-| 3:05 | Radiale Verteilung | Kugelschale, r^2 mal Dichte, Maximum bei a0 | Wolke |
-| 3:57 | s, p, d | Wolke verwandelt sich, Farbe = Vorzeichen | Wolke |
-| 4:45 | Knoten | Schnitte, Kugelschalen, Ebenen, Kegel | Wolke |
-| 5:31 | Zusammenfassung | Orbitale geordnet nach n und l | Ende |
+| 0:00 | Klassisches Modell | Orbitalkörper als Einstieg, Bahn, Spirale, Energie | Kern |
+| 1:07 | Schrödingergleichung | Ansatz exp(-r/a), Kurve wird bei a = a0 flach | Diagramm |
+| 2:02 | Born | psi wird zu psi^2, Normierung | Diagramm |
+| 2:40 | 1s-Orbital | Messpunkte, Wolke, Fläche wächst bis 90 % | Körper |
+| 3:36 | Radiale Verteilung | Schnitt mit Kugelschale, Maximum bei a0 | Körper |
+| 4:27 | s, p, d, f | große Körper mit Achsen, Farbe = Vorzeichen | Körper |
+| 5:29 | Knoten | glatte Schnitte, Kugelschalen, Ebenen, Kegel | Körper |
+| 6:14 | Zusammenfassung | Körper geordnet nach n und l | Ende |
+
+Orbitalkörper: `isosurface.py` (Geometrie), `body.py` (Darstellung).
 
 Farben: Kern orange, Elektron und psi > 0 cyan, psi < 0 violett, Dichte gelb,
 Klassisches grau, Widerlegtes rot.

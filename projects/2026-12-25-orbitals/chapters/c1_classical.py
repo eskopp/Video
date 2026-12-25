@@ -27,6 +27,17 @@ def play(scene):
     )
     scale = text(r"nicht maßstäblich", 30, CLASSICAL).to_corner(UL)
 
+    hook = scene.body("3dz2", radius=2.5, yaw=0.5, axes=False)
+    with scene.say(
+        "So sehen Orbitale im Chemiebuch aus. Aber was zeigt diese Fläche "
+        "eigentlich? Beginnen wir beim einfachsten Atom."
+    ):
+        hook.start_turning(0.45)
+        scene.play(hook.change(opacity=1, radius=3.4), run_time=2)
+        scene.wait(3)
+    scene.play(hook.change(opacity=0, radius=0.3), run_time=1)
+    scene.remove(hook)
+
     with scene.say(
         "Ein Wasserstoffatom ist das einfachste Atom: ein Proton und ein Elektron."
     ):
