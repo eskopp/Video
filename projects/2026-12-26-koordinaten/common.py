@@ -1,5 +1,6 @@
 """Shared building blocks: formulas, the plane, the camera and the narration."""
 
+import re
 from contextlib import contextmanager
 from functools import lru_cache
 
@@ -270,3 +271,24 @@ class FilmScene(Scene):
         total = self.renderer.time
         lines += [f"Gesamtlänge: {int(total // 60)}:{int(total % 60):02d}"]
         path.write_text("\n".join(lines) + "\n")
+
+    def write_subtitles(self, path):
+        """One cue per part of a sentence, sharing its speaking time by word count."""
+
+        def stamp(seconds):
+            millis = round(seconds * 1000)
+            minutes, millis = divmod(millis, 60_000)
+            return f"00:{minutes:02d}:{millis // 1000:02d},{millis % 1000:03d}"
+
+        cues = []
+        starts = [start for start, _, _ in self.lines[1:]] + [self.renderer.time]
+        for (start, _, line), following in zip(self.lines, starts):
+            spoken = len(line.split()) / WORDS_PER_SECOND + 0.4
+            length = min(spoken, following - start)
+            for part in re.split(r"(?<=[.?!:,]) (?=(?:\S+ ){3})", line):
+                share = length * len(part.split()) / len(line.split())
+                cues.append(
+                    f"{len(cues) + 1}\n{stamp(start)} --> {stamp(start + share)}\n{part}\n"
+                )
+                start += share
+        path.write_text("\n".join(cues))

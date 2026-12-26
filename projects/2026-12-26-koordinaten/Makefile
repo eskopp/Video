@@ -3,7 +3,7 @@ ROOT := $(abspath ../..)
 QUALITY ?= m
 PYTHON := $(ROOT)/.venv/bin/python
 
-.PHONY: render check final short
+.PHONY: render check final short dummy
 
 $(PYTHON):
 	/usr/bin/python -m venv --system-site-packages $(ROOT)/.venv
@@ -30,3 +30,11 @@ short: check
 	PYTHONPATH=$(ROOT)/shared/manim:$(CURDIR) $(PYTHON) -m manim -q$(QUALITY) -r $(SIZE) --disable_caching --media_dir $(ROOT)/build/$(NAME) -o $(NAME)-short short.py Short
 	mkdir -p $(ROOT)/videos
 	cp "$$(find $(ROOT)/build/$(NAME)/videos -name $(NAME)-short.mp4 -printf "%T@ %p\n" | sort -n | tail -1 | cut -d" " -f2-)" $(ROOT)/videos/
+
+# the whole film with the narration as subtitles in a strip below the picture
+DUMMY := $(ROOT)/build/$(NAME)/dummy
+
+dummy: check
+	mkdir -p $(DUMMY) $(ROOT)/videos
+	SUBTITLES=$(DUMMY)/text.srt PYTHONPATH=$(ROOT)/shared/manim:$(CURDIR) $(PYTHON) -m manim -qm --disable_caching --media_dir $(DUMMY) -o film film.py Film
+	ffmpeg -v error -y -i "$$(find $(DUMMY)/videos -name film.mp4)" -vf "pad=iw:ih+160:0:0:black,subtitles=$(DUMMY)/text.srt:force_style='FontSize=11,MarginV=8'" $(ROOT)/videos/$(NAME)-dummy.mp4

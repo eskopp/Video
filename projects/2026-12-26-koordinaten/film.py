@@ -38,3 +38,5 @@ class Film(FilmScene):
             chapter.play(self)
         if not only:
             self.write_narration(Path(__file__).with_name("narration.md"))
+            if subtitles := os.environ.get("SUBTITLES"):
+                self.write_subtitles(Path(subtitles))
