@@ -34,8 +34,8 @@ als Quellenangabe (nicht versioniert).
 - Fotos vor der Verwendung ansehen: keine Personen, Finger oder Kennzeichen.
 - Veröffentlichung nur nach Eriks Freigabe.
 - Ausnahme zum Tonverbot: dezente Musik unter CC0, Quelle in `sources.md`.
-- Kurz halten: etwa 2 Minuten, Ergebnisse zusammenfassen statt jeden
-  Datenpunkt einzeln zu erzählen.
+- Etwa 3 Minuten. Mehr Länge nur durch neue Inhalte, nicht durch Warten;
+  Ergebnisse zusammenfassen statt jeden Datenpunkt einzeln zu erzählen.
 
 ## Ablauf
 

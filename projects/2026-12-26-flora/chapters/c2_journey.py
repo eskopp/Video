@@ -1,13 +1,13 @@
 import numpy as np
+import pandas as pd
 from manim import (
     DOWN,
     LEFT,
-    RIGHT,
+    UL,
     UP,
     FadeIn,
     FadeOut,
     Group,
-    Integer,
     LaggedStart,
     Rectangle,
     UpdateFromAlphaFunc,
@@ -18,10 +18,12 @@ from manim import (
 
 from common import month, photo
 from geo import place_names
-from style import BACKGROUND, MUTED, PLANT, PLANT_NEW
+from style import BACKGROUND, MUTED, PLANT
 from text import tex
+from timeline import Timeline
 
-SHIFT = -3.9
+SHIFT_X, SHIFT_Y = -3.7, 0.6
+CARD_HEIGHT, CARD_Y = 5.9, 0.8
 
 
 def backing(mobject):
@@ -32,57 +34,49 @@ def backing(mobject):
 
 
 def card(row, x):
-    picture = photo(row, 4.9).move_to([x, 0.15, 0])
-    name = tex(row.name.replace(" (Artengruppe)", ""), 26)
-    latin = tex(rf"\textit{{{row.scientific}}}", 20, PLANT)
+    picture = photo(row, CARD_HEIGHT).move_to([x, CARD_Y, 0])
+    name = tex(row.name.replace(" (Artengruppe)", ""), 30)
+    latin = tex(rf"\textit{{{row.scientific}}}", 24, PLANT)
     words = VGroup(name, latin).arrange(DOWN, buff=0.12)
-    if words.width > 2.3:
-        words.scale_to_fit_width(2.3)
-    words.next_to(picture, DOWN, buff=0.15)
-    return Group(backing(words), picture, words)
+    if words.width > picture.width - 0.25:
+        words.scale_to_fit_width(picture.width - 0.25)
+    words.move_to(picture).align_to(picture, DOWN).shift(0.2 * UP)
+    return Group(picture, backing(words), words)
 
 
 def play(scene):
-    world, geo = scene.map, scene.geo
+    world, geo, obs = scene.map, scene.geo, scene.obs
     world.show(scene.wide)
+    first_of_species = obs.species.notna() & ~obs.species.duplicated()
+    timeline = Timeline(obs.time)
     scene.play(FadeIn(world), run_time=0.8)
-
-    first_of_species = scene.obs.species.notna() & ~scene.obs.species.duplicated()
-    counters = [
-        (Integer(0, font_size=56, color=PLANT_NEW), tex("Funde", 28, MUTED), 3.7),
-        (Integer(0, font_size=56, color=PLANT_NEW), tex("Arten", 28, MUTED), 5.7),
-    ]
-
-    def count(stamps):
-        found = scene.obs.stamp.isin(stamps)
-        values = (found.sum(), first_of_species[found].sum())
-        for (number, unit, x), value in zip(counters, values):
-            number.set_value(int(value)).set_color(PLANT_NEW).move_to([x, 3.55, 0])
-            unit.move_to([x, 3.05, 0])
-
-    count([])
-    corner = Rectangle(width=4.2, height=1.2, stroke_width=0)
-    corner.set_fill(BACKGROUND, 0.88).move_to([4.7, 3.35, 0])
-    hud = [corner, *[m for number, unit, _ in counters for m in (number, unit)]]
-    scene.add_foreground_mobjects(*hud)
+    scene.play(FadeIn(timeline, shift=UP * 0.4), run_time=0.6)
+    scene.add_foreground_mobjects(timeline)
 
     counted = set()
     waiting = set(geo.index)
+    clock = [obs.time.min()]
 
-    def rain(batch, stamps, seconds):
-        """Drop the dots in time order while the counters run up."""
-        order = geo.loc[batch].sort_values("time").index.to_numpy()
-        stamps = sorted(stamps)
+    def rain(end, seconds):
+        """Drop everything up to the end date while date and totals run along."""
+        batch = geo.loc[[i for i in waiting if geo.stamp[i] <= end]]
+        order = batch.sort_values("time").index.to_numpy()
+        stamps = sorted(s for s in obs.stamp if s <= end and s not in counted)
         delay = np.linspace(0, 0.75, len(order))
         before = set(counted)
+        since = clock[0]
+        counted.update(stamps)
+        waiting.difference_update(order)
 
         def fall(mobject, alpha):
             mobject.fallen[order] = np.clip((alpha - delay) / 0.25, 0, 1)
             mobject.draw_points()
-            count(before | set(stamps[: int(round(alpha * len(stamps)))]))
+            done = stamps[: int(round(alpha * len(stamps)))]
+            found = obs.stamp.isin(before | set(done))
+            now = pd.Timestamp(done[-1]) if done else since
+            clock[0] = max(clock[0], now)
+            timeline.update_to(clock[0], found.sum(), first_of_species[found].sum())
 
-        counted.update(stamps)
-        waiting.difference_update(batch)
         return UpdateFromAlphaFunc(world, fall, rate_func=linear, run_time=seconds)
 
     def move(goal, seconds, leg=None):
@@ -96,34 +90,41 @@ def play(scene):
         scene.play(UpdateFromAlphaFunc(world, fly, rate_func=linear), run_time=seconds)
 
     for index, station in enumerate(scene.stations):
-        move(station.view(SHIFT), 1.6, leg=index)
+        major = len(station.cards) > 2
+        move(station.view(SHIFT_X, SHIFT_Y), 2.2 if major else 1.7, leg=index)
 
-        first = station.rows.time.min()
         title = tex(station.name, 60)
-        detail = tex(f"{station.count} Funde, {month(first)}", 30, MUTED)
+        detail = tex(
+            f"{station.count} Funde, {month(station.rows.time.min())}", 32, MUTED
+        )
         heading = VGroup(title, detail).arrange(DOWN, buff=0.15, aligned_edge=LEFT)
-        heading.to_corner(DOWN + LEFT, buff=0.45)
+        heading.to_corner(UL, buff=0.45)
         heading = VGroup(backing(heading), heading)
-        labels = place_names(world.view, right=-1.0, limit=4)
-        cards = [card(row, x) for row, x in zip(station.cards, (0.35, 2.85, 5.35))]
+        labels = place_names(world.view, right=-0.8, limit=4)
+        places = (1.85, 4.95) if len(station.cards) > 1 else (3.6,)
+        cards = [card(row, x) for row, x in zip(station.cards, places)]
         scene.add(labels, heading[0])
-        batch = geo.index[geo.stamp.isin(station.rows.stamp)].intersection(
-            list(waiting)
-        )
+
+        arriving = [FadeIn(c, shift=UP * 0.5, scale=0.85) for c in cards]
         scene.play(
-            rain(list(batch), set(station.rows.stamp) - counted, 2.4),
-            FadeIn(heading, shift=UP * 0.2),
-            LaggedStart(
-                *[FadeIn(c, shift=UP * 0.5, scale=0.85) for c in cards],
-                lag_ratio=0.45,
-                run_time=2.2,
-            ),
+            rain(station.end, 3.2 if major else 2.2),
+            FadeIn(heading, shift=DOWN * 0.2),
+            *([LaggedStart(*arriving, lag_ratio=0.5, run_time=2)] if cards else []),
         )
-        scene.wait(2.2)
+        scene.wait(1.6 if major else 1.4)
+        if major:
+            latest = card(station.cards[2], places[0])
+            scene.play(
+                FadeOut(cards[0], shift=LEFT * 0.5),
+                FadeIn(latest, shift=UP * 0.6),
+                run_time=0.9,
+            )
+            cards[0] = latest
+            scene.wait(2.2)
         scene.play(*[FadeOut(c) for c in cards], FadeOut(heading, labels), run_time=0.5)
 
-    move(scene.wide, 2)
-    scene.play(rain(list(waiting), set(scene.obs.stamp) - counted, 2))
-    scene.wait(1.6)
-    scene.remove_foreground_mobjects(*hud)
-    scene.play(FadeOut(world, *hud), run_time=0.8)
+    move(scene.wide, 2.5)
+    scene.play(rain(obs.stamp.max(), 1.5))
+    scene.wait(2)
+    scene.remove_foreground_mobjects(timeline)
+    scene.play(FadeOut(world, timeline), run_time=0.8)

@@ -13,10 +13,15 @@ from manim import (
     FadeIn,
     FadeOut,
     LaggedStart,
+    Integer,
     Line,
+    MoveAlongPath,
     Polygon,
+    UpdateFromAlphaFunc,
+    UpdateFromFunc,
     VGroup,
     VMobject,
+    linear,
 )
 
 from common import MONTHS
@@ -65,6 +70,12 @@ def stacks(groups, floor=-2.3, columns=8, step=0.27):
     return places
 
 
+def swirl(dots, order, places, lag=0.006):
+    """Move dots one after another along arcs, so a regrouping reads as a flow."""
+    moves = [dots[s].animate(path_arc=PI / 3).move_to(p) for s, p in zip(order, places)]
+    return LaggedStart(*moves, lag_ratio=lag)
+
+
 def regroup(scene, dots, groups, names, share_of, headline):
     order = [species for members in groups for species in members]
     places = stacks(groups)
@@ -78,13 +89,12 @@ def regroup(scene, dots, groups, names, share_of, headline):
             tex(f"{len(members)} Arten, {share} %", 26, MUTED).move_to([x, -3.15, 0]),
         )
     title = tex(headline, 46).move_to([0, 3.4, 0])
+    scene.play(swirl(dots, order, places), FadeIn(title), run_time=2.4)
     scene.play(
-        *[dots[s].animate.move_to(p) for s, p in zip(order, places)],
-        FadeIn(title),
-        run_time=1.6,
+        LaggedStart(*[FadeIn(w, shift=0.3 * UP) for w in words], lag_ratio=0.15),
+        run_time=1.2,
     )
-    scene.play(FadeIn(words), run_time=0.5)
-    scene.wait(3)
+    scene.wait(2.6)
     scene.play(FadeOut(words, title), run_time=0.4)
 
 
@@ -150,9 +160,9 @@ def play(scene):
 
     protected = [s for s in home if lists.protected[s]]
     others = [s for s in home if not lists.protected[s]]
-    share = tex(rf"{round(100 * len(protected) / len(home))} %", 110, DENSITY)
-    share.move_to([-0.3, 1.8, 0])
-    claim = tex("davon besonders geschützt", 36).next_to(share, DOWN, buff=0.25)
+    percent = round(100 * len(protected) / len(home))
+    share = Integer(0, unit=r"\%", font_size=110, color=DENSITY).move_to([-0.3, 1.8, 0])
+    claim = tex("davon besonders geschützt", 36).move_to([-0.3, 0.7, 0])
     names = VGroup(
         *[
             (
@@ -181,7 +191,12 @@ def play(scene):
         ],
         run_time=1.6,
     )
-    scene.play(FadeIn(share, scale=1.4), FadeIn(claim, law), run_time=0.8)
+
+    def rise(number, alpha):
+        number.set_value(int(round(alpha * percent))).set_color(DENSITY)
+        number.move_to([-0.3, 1.8, 0])
+
+    scene.play(UpdateFromAlphaFunc(share, rise), FadeIn(claim, law), run_time=1.6)
     scene.play(
         LaggedStart(*[FadeIn(n, shift=0.3 * LEFT) for n in names], lag_ratio=0.15),
         run_time=2,
@@ -244,7 +259,23 @@ def altitude(scene, year):
     note = tex("alle Funde des Jahres mit Höhenangabe, laut GPS", 22, MUTED)
     note.move_to([0, -3.6, 0])
     scene.play(FadeIn(title, ground, note), run_time=0.5)
-    scene.play(Create(ridge), run_time=2.2)
+    walker = Dot(top[0], color=DENSITY, radius=0.11)
+    meters = Integer(0, unit=r"~\mathrm{m}", font_size=44, color=DENSITY)
+
+    def read(number):
+        value = (walker.get_y() + 2.6) / 5 * height.max()
+        number.set_value(int(round(value, -1))).set_color(DENSITY)
+        number.next_to(walker, UP + LEFT, buff=0.15)
+
+    read(meters)
+    scene.add(walker, meters)
+    scene.play(
+        Create(ridge, rate_func=linear),
+        MoveAlongPath(walker, ridge, rate_func=linear),
+        UpdateFromFunc(meters, read),
+        run_time=4,
+    )
+    scene.play(FadeOut(walker, meters), run_time=0.3)
     scene.play(FadeIn(area, peak, best, middle), run_time=0.8)
     scene.wait(2.2)
     scene.play(

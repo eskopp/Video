@@ -13,6 +13,10 @@ from paths import DATA, LOCAL, MAPS
 MONTHS = "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()
 
 
+def german_date(day):
+    return f"{day.day}. {MONTHS[day.month - 1]} {day.year}"
+
+
 def month(day):
     return f"{MONTHS[day.month - 1]} {day.year}"
 
@@ -23,6 +27,7 @@ class Station:
     rows: pd.DataFrame
     cards: list
     mosaic: list
+    end: str
 
     @property
     def count(self):
@@ -36,14 +41,16 @@ class Station:
     def lat(self):
         return self.rows.lat.median()
 
-    def view(self, shift_x):
+    def view(self, shift_x, shift_y):
         geo = self.rows.dropna(subset=["lat", "lon"])
         low, high = geo[["lon", "lat"]].quantile(0.02), geo[["lon", "lat"]].quantile(
             0.98
         )
         across = distance_km(low.lon, self.lat, high.lon, self.lat)
         along = distance_km(self.lon, low.lat, self.lon, high.lat)
-        return View(self.lon, self.lat, max(800, across * 2.6, along * 2.4), shift_x)
+        return View(
+            self.lon, self.lat, max(800, across * 2.6, along * 2.4), shift_x, shift_y
+        )
 
 
 def photo(row, height):
@@ -71,6 +78,7 @@ class DataScene(Scene):
             (min(west_east) + max(west_east)) / 2,
             (min(south_north) + max(south_north)) / 2,
             distance_km(min(west_east), 45, max(west_east), 45) * 1.35,
+            shift_y=0.6,
         )
 
     def read_stations(self):
@@ -86,6 +94,7 @@ class DataScene(Scene):
             pick = lambda stamps: [
                 next(self.obs[self.obs.stamp == s].itertuples())
                 for s in stamps.split(";")
+                if s
             ]
-            stations.append(Station(name, rows, pick(cards), pick(mosaic)))
+            stations.append(Station(name, rows, pick(cards), pick(mosaic), end + "z"))
         return stations
