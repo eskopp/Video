@@ -86,5 +86,5 @@ def cylinder(elevation, turn, centre, scale=1.0, opacity=1.0):
     foot = VMobject().set_points_as_corners(ring(front, -HEIGHT / 2))
     foot.set_stroke(TEXT, width=2, opacity=0.45 * opacity)
     edge = VMobject().set_points_as_corners(ring(front, HEIGHT / 2))
-    edge.set_stroke(TEXT, width=5, opacity=0.8 * opacity)
+    edge.set_stroke(TEXT, width=5, opacity=0.8 * opacity * (1 - flat))
     return VGroup(side, top, foot, edge)
