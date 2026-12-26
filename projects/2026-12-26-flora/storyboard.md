@@ -23,5 +23,3 @@ Fotos werden über ihren Zeitstempel angegeben, getrennt durch `;`.
 
 Hochformat (unter 60 s): `make short`; die gezeigten Stationen stehen in
 `local/short.txt`, ein Name je Zeile.
-
-`make thumbnail` braucht `local/thumbnail.txt`: vier Aufnahmezeiten, eine je Zeile.
