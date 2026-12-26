@@ -34,3 +34,11 @@ BORDER_FINE = "#688a74"
 PLANT = "#62b375"
 PLANT_NEW = "#e2f57a"
 MUTED = "#9aa89f"
+
+# coordinates keep their colour in every system
+COORD_X = ELECTRON
+COORD_Y = "#83c167"
+COORD_Z = PHASE_MINUS
+RHO = DENSITY
+PHI = NUCLEUS
+SURFACE = "#5f86b0"
