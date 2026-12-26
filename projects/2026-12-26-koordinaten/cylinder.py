@@ -31,14 +31,14 @@ def polygon(points, **style):
     return shape
 
 
-def cylinder(elevation, turn, centre):
+def cylinder(elevation, turn, centre, scale=1.0, opacity=1.0):
     """Side and top face; the gradient gives a smooth body without any mesh."""
     front = np.linspace(TAU / 2, TAU, 120) - turn
     around = np.linspace(0, TAU, 240)
 
     def ring(angles, z):
-        x, y = RADIUS * np.cos(angles), RADIUS * np.sin(angles)
-        return project(x, y, np.full_like(x, z), elevation, turn, centre)
+        x, y = scale * RADIUS * np.cos(angles), scale * RADIUS * np.sin(angles)
+        return project(x, y, np.full_like(x, scale * z), elevation, turn, centre)
 
     across = np.linspace(-1, 1, 15)
     normals = np.column_stack(
@@ -51,14 +51,13 @@ def cylinder(elevation, turn, centre):
     side = polygon(
         [*ring(front, HEIGHT / 2), *ring(front, -HEIGHT / 2)[::-1]], stroke_width=0
     )
-    side.set_fill([lit(max(0, n @ LIGHT)) for n in normals], 1)
+    side.set_fill([lit(max(0, n @ LIGHT)) for n in normals], opacity)
     side.set_sheen_direction(RIGHT)
 
     # seen from above the top face turns dark, so that the grid reads well on it
     flat = np.clip((elevation - 0.6) / (TAU / 4 - 0.6), 0, 1)
     face = lit(max(0, np.array([0, np.cos(elevation), np.sin(elevation)]) @ LIGHT))
     top = polygon(ring(around, HEIGHT / 2), stroke_width=3)
-    top.set_fill(interpolate_color(face, lit(0.05), flat), 1).set_stroke(
-        TEXT, opacity=0.55
-    )
+    top.set_fill(interpolate_color(face, lit(0.05), flat), opacity)
+    top.set_stroke(TEXT, opacity=0.55)
     return VGroup(side, top)
