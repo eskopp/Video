@@ -84,8 +84,9 @@ def play(scene):
         buff=0.3,
     )
     with scene.say(
-        "Beim Winkel ist Vorsicht nötig. Der Quotient y durch x liefert den Tangens, aber "
-        "ein Punkt und sein Spiegelbild durch den Ursprung haben denselben Quotienten."
+        "Beim Winkel ist Vorsicht nötig. Der Quotient y durch x liefert den Tangens, "
+        "aber ein Punkt und sein am Ursprung gespiegelter Punkt haben denselben "
+        "Quotienten."
     ):
         scene.play(FadeOut(squares, pythagoras), run_time=0.6)
         scene.play(FadeIn(mirror), run_time=1.2)
@@ -144,9 +145,10 @@ def play(scene):
         buff=0.4,
     )
     with scene.say(
-        "Auf der y-Achse, wo x null ist, ergibt sich plus oder minus neunzig Grad. Nur im "
-        "Ursprung gibt es keinen Winkel, Rechner setzen dort null. Das Ergebnis liegt "
-        "immer zwischen minus pi und pi."
+        "Auf der y-Achse, wo x null ist, ergibt sich plus oder minus neunzig Grad. Im"
+        " Ursprung ist der Winkel nicht definiert, auch wenn viele Programme dort "
+        "null liefern. Außerhalb des Ursprungs liefert atan zwei einen Winkel "
+        "zwischen minus pi und pi."
     ):
         for row in special:
             scene.play(FadeIn(row, shift=0.2 * UP), run_time=0.8)

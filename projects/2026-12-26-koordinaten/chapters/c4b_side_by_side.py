@@ -129,8 +129,8 @@ def play(scene):
 
     carried = radius_in(RIGHT_PANEL, 3, PHI0)
     with scene.say(
-        "Legen wir Radius und Winkel in das linke Bild, schließen sie mit x und y ein "
-        "rechtwinkliges Dreieck."
+        "Legen wir Radius und Winkel in das linke Bild. Der Radius bildet zusammen "
+        "mit den kartesischen Projektionen ein rechtwinkliges Dreieck."
     ):
         scene.play(
             Transform(carried, radius_in(LEFT_PANEL, 3, PHI0)),
@@ -214,8 +214,8 @@ def play(scene):
 
     readout.add_updater(lambda m: m.become(values()))
     with scene.say(
-        "Der Radius streckt beide Projektionen, der Winkel verteilt sie. Ihr Verhältnis "
-        "hängt nur vom Winkel ab."
+        "Der Radius streckt beide Projektionen, der Winkel verteilt sie. Ihr "
+        "Verhältnis y durch x hängt nur vom Winkel ab, solange x nicht null ist."
     ):
         scene.play(phi.animate.set_value(np.radians(757)), run_time=1.5)
         for value in (1.8, 4, 3):

@@ -170,8 +170,8 @@ def play(scene):
         buff=0.25,
     )
     with scene.say(
-        "Der Zylinder selbst ist jetzt denkbar einfach beschrieben: rho höchstens R, z "
-        "höchstens die halbe Höhe nach oben und unten, phi beliebig."
+        "Der Zylinder selbst ist jetzt denkbar einfach beschrieben: rho höchstens R, "
+        "der Betrag von z höchstens die halbe Zylinderhöhe, phi beliebig."
     ):
         scene.play(FadeOut(there, back, dot), run_time=0.8)
         opacity = scene.stage["solid3"]
