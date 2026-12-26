@@ -26,6 +26,12 @@ def fetch(url, target):
     print("geladen:", target.name)
 
 
+LOGO = (
+    "https://floraincognita.de/wp-content/uploads/sites/4/2022/11/"
+    "flora-incognita_logo_horizontal_RGB-e1669665654345.png"
+)
+fetch(LOGO, DOWNLOADS / "flora-incognita-logo.png")
+
 for layer in LAYERS:
     name = f"{layer.split('/')[-1]}.zip"
     fetch(f"https://naciscdn.org/naturalearth/{layer}.zip", MAPS / name)

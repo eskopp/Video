@@ -1,9 +1,9 @@
 import os
 
-from chapters import c1_hook, c2_journey, c3_insight, c4_year, c5_end
+from chapters import c1_hook, c2_journey, c3_insight, c4_year, c5_end, c6_app
 from common import DataScene
 
-CHAPTERS = [c1_hook, c2_journey, c3_insight, c4_year, c5_end]
+CHAPTERS = [c1_hook, c2_journey, c3_insight, c4_year, c5_end, c6_app]
 
 
 class Film(DataScene):

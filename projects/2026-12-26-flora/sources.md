@@ -13,6 +13,8 @@
 - Schutzstatus: Bundesartenschutzverordnung, Anlage 1
   (<https://www.gesetze-im-internet.de/bartschv_2005/>). Orchideen zählen über
   die Verordnung (EG) 338/97.
+- Logo und Angaben zur App (Entwickler, Artenzahl, kostenlos, werbefrei):
+  <https://floraincognita.de/>, abgerufen am 2026-12-26.
 
 ## Zählweise
 

@@ -24,7 +24,8 @@ Wissenschaftliche Erklärvideos. Bedienung über `make help`. `videos/` und
 ## Datenvideos über eigene Beobachtungen
 
 Ausnahme zum Fotoverbot: eigene Originalfotos (`ImageMobject`) und Kartendaten
-von Natural Earth sind erlaubt.
+von Natural Earth sind erlaubt, ebenso das offizielle Flora-Incognita-Logo
+als Quellenangabe (nicht versioniert).
 
 - Das Repo ist öffentlich: Export, Fotos, Koordinaten, Aufnahmezeiten und
   daraus erzeugte Dateien bleiben in `build/`, `local/` oder außerhalb.
@@ -33,7 +34,7 @@ von Natural Earth sind erlaubt.
 - Fotos vor der Verwendung ansehen: keine Personen, Finger oder Kennzeichen.
 - Veröffentlichung nur nach Eriks Freigabe.
 - Ausnahme zum Tonverbot: dezente Musik unter CC0, Quelle in `sources.md`.
-- Kurz halten: höchstens 2 Minuten, Ergebnisse zusammenfassen statt jeden
+- Kurz halten: etwa 2 Minuten, Ergebnisse zusammenfassen statt jeden
   Datenpunkt einzeln zu erzählen.
 
 ## Ablauf
