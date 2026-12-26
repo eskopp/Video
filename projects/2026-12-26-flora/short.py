@@ -52,8 +52,8 @@ def station_view(station):
 def card(row, x):
     picture = photo(row, CARD_HEIGHT).move_to([x, CARD_Y, 0])
     width = picture.width - 0.2
-    name = lines(row.name.replace(" (Artengruppe)", ""), 34, TEXT, width)
-    latin = lines(row.scientific, 32, LATIN, width, italic=True)
+    name = lines(row.name.replace(" (Artengruppe)", ""), 44, TEXT, width)
+    latin = lines(row.scientific, 40, LATIN, width, italic=True)
     words = VGroup(name, latin).arrange(DOWN, buff=0.14)
     words.move_to(picture).align_to(picture, DOWN).shift(0.2 * UP)
     return Group(picture, backing(words), words)
@@ -278,4 +278,4 @@ class Short(DataScene):
             run_time=1.4,
         )
         self.play(FadeIn(paper), FadeIn(logo), FadeIn(words, credit), run_time=0.8)
-        self.wait(3)
+        self.wait(5)
