@@ -8,3 +8,10 @@ __pycache__/
 .claude/
 shared/assets/downloads/
 .venv/
+# personal observation data never goes into this public repository
+projects/*/local/
+projects/*/data/
+flora_incognita_*
+*.zip
+!shared/assets/naturalearth/*.zip
+!shared/assets/law/*.zip
