@@ -20,3 +20,6 @@ Zahlen und Daten berechnet der Film aus dem Export; hier stehen keine.
 Zeitlich geordnet; drei Fotos machen eine Station zur großen Reise.
 
 Fotos werden über ihren Zeitstempel angegeben, getrennt durch `;`.
+
+Hochformat (unter 60 s): `make short`; die gezeigten Stationen stehen in
+`local/short.txt`, ein Name je Zeile.

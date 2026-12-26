@@ -81,20 +81,20 @@ def once(scene):
     """One dot per species; those seen a single time light up."""
     counts = scene.obs.species.value_counts()
     total, single = len(counts), int((counts == 1).sum())
-    columns = 38
+    columns = 30
     dots = VGroup(
         *[
-            Dot([(i % columns - (columns - 1) / 2) * 0.3, 0, 0], 0.085, color=PLANT)
+            Dot([(i % columns - (columns - 1) / 2) * 0.42, 0, 0], 0.125, color=PLANT)
             for i in range(total)
         ]
     )
     for i, dot in enumerate(dots):
-        dot.set_y(0.3 - (i // columns) * 0.3)
-    number = Integer(0, font_size=110, color=PLANT_NEW).move_to([0, 2.6, 0])
-    line = tex(f"von {total} Arten nur ein einziges Mal gesehen", 40)
-    line.move_to([0, 1.3, 0])
-    more = tex(f"Keine Art öfter als {int(counts.max())}-mal", 34, PLANT)
-    more.move_to([0, -3.4, 0])
+        dot.set_y(1.2 - (i // columns) * 0.34)
+    number = Integer(0, font_size=120, color=PLANT_NEW).move_to([0, 3.0, 0])
+    line = tex(f"von {total} Arten nur ein einziges Mal gesehen", 48)
+    line.move_to([0, 2.0, 0])
+    more = tex(f"Keine Art öfter als {int(counts.max())}-mal", 42, PLANT)
+    more.move_to([0, -3.5, 0])
     lit = np.random.default_rng(1).permutation(total)[:single]
 
     scene.play(
@@ -107,7 +107,7 @@ def once(scene):
         for i in lit[shown[0] : target]:
             dots[i].set_color(PLANT_NEW).scale(1.25)
         shown[0] = max(shown[0], target)
-        number.set_value(shown[0]).set_color(PLANT_NEW).move_to([0, 2.6, 0])
+        number.set_value(shown[0]).set_color(PLANT_NEW).move_to([0, 3.0, 0])
 
     clock = ValueTracker(0)
     scene.add(number)

@@ -7,7 +7,7 @@ OUTPUT := $(NAME)-q$(QUALITY)$(if $(CHAPTER),-kapitel$(CHAPTER))
 PYTHON := $(ROOT)/.venv/bin/python
 STAMP := $(ROOT)/.venv/.$(NAME)
 
-.PHONY: data render final
+.PHONY: data render final short
 
 $(STAMP): requirements.txt
 	test -x $(PYTHON) || /usr/bin/python -m venv --system-site-packages $(ROOT)/.venv
@@ -25,3 +25,11 @@ render: data
 
 final:
 	$(MAKE) render QUALITY=k
+
+# vertical, under a minute; "make short SHORT_QUALITY=--resolution=1080,1920\ --frame_rate=60" for upload
+SHORT_QUALITY ?= --resolution=540,960 --frame_rate=15
+
+short: data
+	PYTHONPATH=$(ROOT)/shared/manim:$(CURDIR) $(PYTHON) -m manim $(SHORT_QUALITY) --disable_caching --media_dir $(ROOT)/build/$(NAME)/short -o $(NAME)-short short.py Short
+	mkdir -p $(ROOT)/videos
+	$(PYTHON) add_music.py "$$(find $(ROOT)/build/$(NAME)/short/videos -name $(NAME)-short.mp4 -printf "%T@ %p\n" | sort -n | tail -1 | cut -d" " -f2-)" $(ROOT)/videos/$(NAME)-short.mp4

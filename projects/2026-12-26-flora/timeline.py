@@ -2,7 +2,7 @@ import pandas as pd
 from manim import DOWN, LEFT, Integer, Line, Rectangle, VGroup, config
 
 from common import MONTHS, german_date
-from style import BACKGROUND, BORDER, MUTED, PLANT, PLANT_NEW
+from style import BACKGROUND, BORDER, MUTED, PLANT_NEW, TEXT
 from text import tex
 
 LEFT_END, RIGHT_END, AXIS_Y, ROW_Y = -6.5, 6.5, -3.5, -2.93
@@ -25,10 +25,10 @@ class Timeline(VGroup):
             self.add(Line([x, AXIS_Y, 0], [x, AXIS_Y - 0.1, 0], color=MUTED))
             if month < self.end:
                 middle = (x + self.x(month + pd.offsets.MonthBegin())) / 2
-                name = tex(MONTHS[month.month - 1][:3], 24, MUTED)
-                self.add(name.move_to([middle, -3.74, 0]))
+                name = tex(MONTHS[month.month - 1][:3], 34, TEXT)
+                self.add(name.move_to([middle, -3.77, 0]))
             if month.month == 1:
-                self.add(tex(str(month.year), 24).move_to([x + 0.4, -3.3, 0]))
+                self.add(tex(str(month.year), 30).move_to([x + 0.45, -3.27, 0]))
         self.passed = Line([LEFT_END, AXIS_Y, 0], [LEFT_END + 0.01, AXIS_Y, 0])
         self.passed.set_stroke(PLANT_NEW, 7)
         self.cursor = Line([0, AXIS_Y - 0.16, 0], [0, AXIS_Y + 0.16, 0])
@@ -38,9 +38,15 @@ class Timeline(VGroup):
         self.species = Integer(0, font_size=40, color=PLANT_NEW)
         self.add(self.passed, self.cursor, self.date, self.found, self.species)
         self.add(
-            tex("Funde", 26, MUTED).move_to([3.8, ROW_Y, 0]),
-            tex("Arten", 26, MUTED).move_to([6.1, ROW_Y, 0]),
+            tex("Funde", 32, MUTED).move_to([3.8, ROW_Y, 0]),
+            tex("Arten", 32, MUTED).move_to([6.1, ROW_Y, 0]),
         )
+        note = tex("gestrichelt: Reihenfolge der Stationen, kein Reiseweg", 26)
+        note.move_to([0, -2.32, 0]).to_edge(LEFT, buff=0.3)
+        box = Rectangle(
+            width=note.width + 0.2, height=note.height + 0.16, stroke_width=0
+        )
+        self.add(box.set_fill(BACKGROUND, 0.85).move_to(note), note)
         self.update_to(times.min(), 0, 0)
 
     def x(self, moment):
