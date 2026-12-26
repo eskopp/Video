@@ -2,9 +2,9 @@ from common import *
 
 TITLE = "Beide Systeme nebeneinander"
 PHI0 = np.arctan2(POINT[1], POINT[0])
-SIZE = 0.65
-LEFT_PANEL = np.array([-3.55, 0.35, 0])
-RIGHT_PANEL = np.array([3.55, 0.35, 0])
+SIZE = 0.55
+LEFT_PANEL = np.array([-3.55, 1.05, 0])
+RIGHT_PANEL = np.array([3.55, 1.05, 0])
 
 
 def spot(centre, x, y):
@@ -37,6 +37,7 @@ def circles(centre):
         end = polar_to_cartesian(4, j * TAU / 12)
         group.add(stroke(centre, [(0, 0), end], PHI, 2, 0.45))
     group.add(stroke(centre, [(0, 0), (4.3, 0)], TEXT, 3))
+    group.add(stroke(centre, [(0, -4.3), (0, 4.3)], TEXT, 2, 0.3))
     return group
 
 
@@ -44,6 +45,7 @@ def legs_in(centre, x, y):
     group = VGroup(
         stroke(centre, [(0, 0), (x, 0)], COORD_X, 8),
         stroke(centre, [(x, 0), (x, y)], COORD_Y, 8),
+        DashedLine(spot(centre, x, y), spot(centre, 0, y), color=TEXT, stroke_width=2),
     )
     below_or_above = DOWN if y >= 0 else UP
     # below the axis the angle arc runs through the place of a short x label
@@ -79,8 +81,8 @@ def play(scene):
 
     left, right = squares(LEFT_PANEL), circles(RIGHT_PANEL)
     names = VGroup(
-        words("kartesisch", 34, MUTED).move_to([LEFT_PANEL[0], 3.75, 0]),
-        words("polar", 34, MUTED).move_to([RIGHT_PANEL[0], 3.75, 0]),
+        words("kartesisch", 34, MUTED).move_to([LEFT_PANEL[0] - 1.9, 3.7, 0]),
+        words("polar", 34, MUTED).move_to([RIGHT_PANEL[0] - 1.9, 3.7, 0]),
     )
     drops = always_redraw(lambda: legs_in(LEFT_PANEL, *now()))
     arm = always_redraw(
@@ -93,14 +95,17 @@ def play(scene):
     def values():
         x, y = now()
         tangent = german(y / x, 2) if abs(y) < 20 * abs(x) else r"\text{--}"
-        row = VGroup(
-            eq("x", "=", r"\rho", r"\cos", r"\varphi", "=", german(x), size=42),
-            eq("y", "=", r"\rho", r"\sin", r"\varphi", "=", german(y), size=42),
-            eq(r"\tan", r"\varphi", "=", r"y/x", "=", tangent, size=42),
+        degrees = german(np.degrees(phi.get_value() % TAU), 0)
+        cosine = ("x", "=", r"\rho", r"\cos", r"\varphi", "=", german(x))
+        sine = ("y", "=", r"\rho", r"\sin", r"\varphi", "=", german(y))
+        ratio = (r"\tan", r"\varphi", "=", r"y/x", "=", tangent)
+        return VGroup(
+            eq(*cosine, size=56).move_to([-3.55, -2.1, 0]),
+            eq(*sine, size=56).move_to([3.55, -2.1, 0]),
+            eq(r"\rho", "=", german(rho.get_value()), size=50).move_to([-5.2, -3.3, 0]),
+            eq(*ratio, size=50).move_to([0, -3.3, 0]),
+            eq(r"\varphi", "=", degrees, r"^\circ", size=50).move_to([5.2, -3.3, 0]),
         )
-        for formula, centre in zip(row, (-4.7, 0, 4.7)):
-            formula.move_to([centre, -3.3, 0])
-        return row
 
     with scene.say(
         "Links das Gitter aus Quadraten, rechts das Gitter aus Kreisen. Es ist derselbe "
@@ -154,17 +159,67 @@ def play(scene):
     scene.remove(shadow)
     scene.add(projections, arm, dots)
 
-    with scene.say(
-        "Das gilt an jeder Stelle, auch dort, wo x oder y negativ werden. Und ihr "
-        "Verhältnis ist immer der Tangens von phi."
-    ):
-        for radius, angle in ((3.6, 145), (2.2, 225), (4, 320), (3, 397)):
+    def shadow_of(axis):
+        """Drop the point onto one axis in both pictures and light up its formula."""
+        x, y = now()
+        end = (x, 0) if axis == "x" else (0, y)
+        color = COORD_X if axis == "x" else COORD_Y
+        falls, grows = VGroup(), VGroup()
+        for centre in (LEFT_PANEL, RIGHT_PANEL):
+            ends = spot(centre, x, y), spot(centre, *end)
+            falls.add(DashedLine(*ends, color=color, stroke_width=5))
+            grows.add(stroke(centre, [(0, 0), end], color, 18))
+        formula = readout[0 if axis == "x" else 1]
+        scene.play(Create(falls), run_time=0.7)
+        light = Indicate(formula, scale_factor=1.15, color=color)
+        scene.play(Create(grows), light, run_time=1)
+        scene.play(FadeOut(falls, grows), run_time=0.4)
+
+    def visit(radius, angle, sentence, run_time=3):
+        readout.add_updater(lambda m: m.become(values()))
+        with scene.say(sentence):
             scene.play(
                 rho.animate.set_value(radius),
                 phi.animate.set_value(np.radians(angle)),
-                run_time=2,
-                rate_func=linear,
+                run_time=run_time,
             )
+            readout.clear_updaters()
+            shadow_of("x")
+            shadow_of("y")
+
+    readout.clear_updaters()
+    visit(
+        3,
+        397,
+        "Fällt man vom Punkt das Lot auf die x-Achse, entsteht rho mal Cosinus phi. "
+        "Das Lot auf die y-Achse ergibt rho mal Sinus phi.",
+        run_time=0.5,
+    )
+    visit(
+        4,
+        503,
+        "Im zweiten Quadranten zeigt die x-Projektion nach links: "
+        "Der Cosinus ist negativ.",
+    )
+    visit(
+        2.4,
+        577,
+        "Im dritten sind beide negativ. Ihr Verhältnis, der Tangens, ist wieder positiv.",
+    )
+    visit(
+        3.6,
+        683,
+        "Im vierten ist nur noch y negativ, also auch der Sinus und der Tangens.",
+    )
+
+    readout.add_updater(lambda m: m.become(values()))
+    with scene.say(
+        "Der Radius streckt beide Projektionen, der Winkel verteilt sie. Ihr Verhältnis "
+        "hängt nur vom Winkel ab."
+    ):
+        scene.play(phi.animate.set_value(np.radians(757)), run_time=1.5)
+        for value in (1.8, 4, 3):
+            scene.play(rho.animate.set_value(value), run_time=1.2)
 
     for moving in (drops, arm, dots, triangle, projections, readout):
         moving.clear_updaters()
