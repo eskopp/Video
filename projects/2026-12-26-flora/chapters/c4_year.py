@@ -147,13 +147,13 @@ def play(scene):
     home = [s for s in species if s in german]
     abroad = [s for s in species if s not in german]
     there = tex(f"{len(home)} davon in Deutschland gesehen", 46).move_to(title)
+    scene.play(FadeOut(title), run_time=0.4)
     scene.play(
         *[FadeOut(dots[s]) for s in abroad],
         *[
             dots[s].animate.set_width(0.34).move_to(p)
             for s, p in zip(home, grid(len(home), 11, 0.52, [0, -0.4, 0]))
         ],
-        FadeOut(title),
         FadeIn(there),
         run_time=1.5,
     )

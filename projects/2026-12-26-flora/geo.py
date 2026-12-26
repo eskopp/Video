@@ -184,7 +184,8 @@ def place_names(view, right=6.0, limit=6, avoid=None):
         mark = Circle(radius=0.045, color=TEXT, fill_opacity=1, stroke_width=0)
         text = tex(name, 34, TEXT).set_stroke(BACKGROUND, 6, background=True)
         label = VGroup(mark.move_to(point), text.next_to(mark, buff=0.08))
-        if avoid is not None and overlap(label, avoid):
+        taken = [*labels, avoid] if avoid is not None else labels
+        if any(overlap(label, other) for other in taken):
             continue
         chosen.append(point)
         labels.add(label)
