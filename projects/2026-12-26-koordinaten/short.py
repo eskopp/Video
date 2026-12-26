@@ -99,9 +99,10 @@ class Short(FilmScene):
         with self.say("Mit der Höhe z entstehen Zylinderkoordinaten."):
             self.play(FadeIn(point, triple), run_time=1)
 
+        height = (r",\;", "|", "z", "|", r"\le", r"\tfrac{h}{2}")
         compare = below(
-            eq("x^2", "+", "y^2", r"\le", "R^2", size=70),
-            eq(r"\rho", r"\le", "R", size=110),
+            eq("x^2", "+", "y^2", r"\le", "R^2", *height, size=62),
+            eq(r"\rho", r"\le", "R", *height, size=80),
             buff=0.5,
             top=-2.1,
         )
