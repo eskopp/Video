@@ -18,7 +18,7 @@ from manim import (
 
 from common import month, photo
 from geo import place_names
-from style import BACKGROUND, MUTED, PLANT
+from style import BACKGROUND, LATIN, MUTED, TEXT
 from text import tex
 from timeline import Timeline
 
@@ -30,16 +30,32 @@ def backing(mobject):
     box = Rectangle(
         width=mobject.width + 0.4, height=mobject.height + 0.35, stroke_width=0
     )
-    return box.set_fill(BACKGROUND, 0.82).move_to(mobject)
+    return box.set_fill(BACKGROUND, 0.9).move_to(mobject)
+
+
+def lines(text, size, color, width, italic=False):
+    """One line if it fits, else two, split at the space or hyphen nearest the middle."""
+
+    def line(part):
+        return tex(rf"\textit{{{part}}}" if italic else part, size, color)
+
+    whole = line(text)
+    cuts = [i + 1 for i, letter in enumerate(text) if letter in " -"]
+    if whole.width > width and cuts:
+        cut = min(cuts, key=lambda i: abs(i - len(text) / 2))
+        whole = VGroup(line(text[:cut].strip()), line(text[cut:]))
+        whole.arrange(DOWN, buff=0.08)
+    if whole.width > width:
+        whole.scale_to_fit_width(width)
+    return whole
 
 
 def card(row, x):
     picture = photo(row, CARD_HEIGHT).move_to([x, CARD_Y, 0])
-    name = tex(row.name.replace(" (Artengruppe)", ""), 30)
-    latin = tex(rf"\textit{{{row.scientific}}}", 24, PLANT)
-    words = VGroup(name, latin).arrange(DOWN, buff=0.12)
-    if words.width > picture.width - 0.25:
-        words.scale_to_fit_width(picture.width - 0.25)
+    width = picture.width - 0.2
+    name = lines(row.name.replace(" (Artengruppe)", ""), 32, TEXT, width)
+    latin = lines(row.scientific, 30, LATIN, width, italic=True)
+    words = VGroup(name, latin).arrange(DOWN, buff=0.14)
     words.move_to(picture).align_to(picture, DOWN).shift(0.2 * UP)
     return Group(picture, backing(words), words)
 
@@ -100,7 +116,7 @@ def play(scene):
         heading = VGroup(title, detail).arrange(DOWN, buff=0.15, aligned_edge=LEFT)
         heading.to_corner(UL, buff=0.45)
         heading = VGroup(backing(heading), heading)
-        labels = place_names(world.view, right=-0.8, limit=4)
+        labels = place_names(world.view, right=-0.8, limit=4, avoid=heading[0])
         places = (1.85, 4.95) if len(station.cards) > 1 else (3.6,)
         cards = [card(row, x) for row, x in zip(station.cards, places)]
         scene.add(labels, heading[0])

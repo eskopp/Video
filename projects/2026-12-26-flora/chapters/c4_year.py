@@ -54,9 +54,10 @@ def grid(count, columns, step, centre):
     ]
 
 
-def stacks(groups, floor=-2.3, columns=8, step=0.27):
+def stacks(groups, floor=-2.2, columns=8):
     """Columns of dots standing on a common floor, one per group."""
     places = []
+    step = 0.34 if len(groups) > 3 else 0.44
     width = 11.5 / len(groups)
     for g, members in enumerate(groups):
         x = -5.75 + width * (g + 0.5)
@@ -85,10 +86,10 @@ def regroup(scene, dots, groups, names, share_of, headline):
         x = -5.75 + width * (g + 0.5)
         share = round(100 * len(members) / share_of)
         words.add(
-            tex(name, 28).move_to([x, -2.75, 0]),
-            tex(f"{len(members)} Arten, {share} %", 26, MUTED).move_to([x, -3.15, 0]),
+            tex(name, 36).move_to([x, -2.8, 0]),
+            tex(rf"{len(members)} Arten, {share} %", 32, MUTED).move_to([x, -3.4, 0]),
         )
-    title = tex(headline, 46).move_to([0, 3.4, 0])
+    title = tex(headline, 54).move_to([0, 3.4, 0])
     scene.play(swirl(dots, order, places), FadeIn(title), run_time=2.4)
     scene.play(
         LaggedStart(*[FadeIn(w, shift=0.3 * UP) for w in words], lag_ratio=0.15),
@@ -109,7 +110,7 @@ def play(scene):
     first = year.dropna(subset=["species"]).drop_duplicates("species")
     ranks = first.groupby(first.time.dt.month).cumcount()
     dots = {
-        row.species: Dot(spoke(row.time.month, rank), radius=0.055, color=PLANT)
+        row.species: Dot(spoke(row.time.month, rank), radius=0.065, color=PLANT)
         for row, rank in zip(first.itertuples(), ranks)
     }
 
@@ -134,8 +135,8 @@ def play(scene):
     scene.play(
         FadeOut(months, centre, new),
         *[
-            dots[s].animate.move_to(p)
-            for s, p in zip(species, grid(len(species), 23, 0.22, [0, 0, 0]))
+            dots[s].animate.set_width(0.24).move_to(p)
+            for s, p in zip(species, grid(len(species), 23, 0.38, [0, -0.3, 0]))
         ],
         FadeIn(title),
         run_time=1.6,
@@ -146,13 +147,13 @@ def play(scene):
     home = [s for s in species if s in german]
     abroad = [s for s in species if s not in german]
     there = tex(f"{len(home)} davon in Deutschland gesehen", 46).move_to(title)
+    scene.play(FadeOut(title), run_time=0.4)
     scene.play(
         *[FadeOut(dots[s]) for s in abroad],
         *[
-            dots[s].animate.move_to(p)
-            for s, p in zip(home, grid(len(home), 11, 0.3, [0, 0, 0]))
+            dots[s].animate.set_width(0.34).move_to(p)
+            for s, p in zip(home, grid(len(home), 11, 0.52, [0, -0.4, 0]))
         ],
-        FadeOut(title),
         FadeIn(there),
         run_time=1.5,
     )
@@ -162,7 +163,7 @@ def play(scene):
     others = [s for s in home if not lists.protected[s]]
     percent = round(100 * len(protected) / len(home))
     share = Integer(0, unit=r"\%", font_size=110, color=DENSITY).move_to([-0.3, 1.8, 0])
-    claim = tex("davon besonders geschützt", 36).move_to([-0.3, 0.7, 0])
+    claim = tex("davon besonders geschützt", 42).move_to([-0.3, 0.7, 0])
     names = VGroup(
         *[
             (
@@ -182,12 +183,12 @@ def play(scene):
     scene.play(
         FadeOut(there),
         *[
-            dots[s].animate.move_to(p)
-            for s, p in zip(others, grid(len(others), 10, 0.24, [-4.4, 0, 0]))
+            dots[s].animate.set_width(0.24).move_to(p)
+            for s, p in zip(others, grid(len(others), 10, 0.34, [-4.7, 0, 0]))
         ],
         *[
-            dots[s].animate.move_to(p).set_color(DENSITY).scale(1.8)
-            for s, p in zip(protected, grid(len(protected), 7, 0.34, [-0.3, -1.2, 0]))
+            dots[s].animate.set_width(0.34).move_to(p).set_color(DENSITY)
+            for s, p in zip(protected, grid(len(protected), 7, 0.45, [-0.3, -1.3, 0]))
         ],
         run_time=1.6,
     )
@@ -202,7 +203,11 @@ def play(scene):
         run_time=2,
     )
     scene.wait(2.5)
-    scene.play(FadeOut(share, claim, names, law), run_time=0.5)
+    scene.play(
+        FadeOut(share, claim, names, law),
+        *[dots[s].animate.set_width(0.25) for s in home],
+        run_time=0.5,
+    )
 
     category = lists.category.reindex(home)
     listed = {
@@ -226,7 +231,7 @@ def play(scene):
     arrived = list(status[status.str.startswith("N", na=False)].index)
     rest = [s for s in home if s not in native + arrived]
     scene.play(
-        *[dots[s].animate.set_color(PLANT).set_width(0.11) for s in home], run_time=0.3
+        *[dots[s].animate.set_color(PLANT).set_width(0.3) for s in home], run_time=0.3
     )
     regroup(
         scene,

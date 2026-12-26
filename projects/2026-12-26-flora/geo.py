@@ -146,13 +146,26 @@ class Map(VGroup):
             # close up, older legs only clutter the picture
             if self.view.width < 3500 and self.legs - leg > 1.5:
                 continue
-            t = np.linspace(0, reach, 40)[:, None]
+            full = np.linalg.norm(b - a) * 1.1
+            t = np.linspace(0, reach, max(3, int(full * reach / 0.07)))[:, None]
             bend = np.array([a[1] - b[1], b[0] - a[0], 0]) * 0.18
-            arcs.append(segments(a + (b - a) * t + bend * 4 * t * (1 - t)))
+            curve = segments(a + (b - a) * t + bend * 4 * t * (1 - t))
+            # dashed, because these links are not recorded travel routes
+            dashes = curve.reshape(-1, 4, 3)
+            arcs.append(dashes[np.arange(len(dashes)) % 3 < 2].reshape(-1, 3))
         self.route.points = np.concatenate(arcs) if arcs else np.zeros((0, 3))
 
 
-def place_names(view, right=6.0, limit=6):
+def overlap(a, b, margin=0.1):
+    return (
+        a.get_left()[0] < b.get_right()[0] + margin
+        and a.get_right()[0] > b.get_left()[0] - margin
+        and a.get_bottom()[1] < b.get_top()[1] + margin
+        and a.get_top()[1] > b.get_bottom()[1] - margin
+    )
+
+
+def place_names(view, right=6.0, limit=6, avoid=None):
     places = gpd.read_file(
         MAPS / "ne_10m_populated_places.zip",
         columns=["NAME_DE", "SCALERANK", "POP_MAX", "geometry"],
@@ -161,17 +174,21 @@ def place_names(view, right=6.0, limit=6):
     chosen = []
     labels = VGroup()
     for name, point in zip(places.NAME_DE, at):
-        inside = -6 < point[0] < right and -2.2 < point[1] < 2.6
+        inside = -6 < point[0] < right and -1.85 < point[1] < 2.6
         if (
             not inside
             or not name
             or any(np.linalg.norm(point - p) < 1.6 for p in chosen)
         ):
             continue
-        chosen.append(point)
         mark = Circle(radius=0.045, color=TEXT, fill_opacity=1, stroke_width=0)
         text = tex(name, 34, TEXT).set_stroke(BACKGROUND, 6, background=True)
-        labels.add(VGroup(mark.move_to(point), text.next_to(mark, buff=0.08)))
+        label = VGroup(mark.move_to(point), text.next_to(mark, buff=0.08))
+        taken = [*labels, avoid] if avoid is not None else labels
+        if any(overlap(label, other) for other in taken):
+            continue
+        chosen.append(point)
+        labels.add(label)
         if len(chosen) == limit:
             break
     return labels
