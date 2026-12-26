@@ -121,7 +121,7 @@ def play(scene):
     with scene.say(
         "Die dritte Möglichkeit misst vom Mittelpunkt aus. r ist der Abstand zum Ursprung."
     ):
-        scene.play(solid.animate.become(camera.cylinder(0.3)), run_time=1)
+        scene.play(solid.animate.become(camera.cylinder(0.45)), run_time=1)
         scene.play(FadeIn(dot, readout), run_time=1.2)
 
     ball = always_redraw(lambda: globe(camera, r.get_value()))

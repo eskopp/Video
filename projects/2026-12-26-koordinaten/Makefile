@@ -37,4 +37,4 @@ DUMMY := $(ROOT)/build/$(NAME)/dummy
 dummy: check
 	mkdir -p $(DUMMY) $(ROOT)/videos
 	SUBTITLES=$(DUMMY)/text.srt PYTHONPATH=$(ROOT)/shared/manim:$(CURDIR) $(PYTHON) -m manim -qm --disable_caching --media_dir $(DUMMY) -o film film.py Film
-	ffmpeg -v error -y -i "$$(find $(DUMMY)/videos -name film.mp4)" -vf "pad=iw:ih+200:0:0:black,subtitles=$(DUMMY)/text.srt:force_style='FontSize=15,MarginV=6,MarginL=10,MarginR=10'" $(ROOT)/videos/$(NAME)-dummy.mp4
+	ffmpeg -v error -y -i "$$(find $(DUMMY)/videos -name film.mp4)" -vf "scale=1110:624,pad=1280:720:84:0,fillborders=left=84:right=86:bottom=96:mode=smear,subtitles=$(DUMMY)/text.srt:force_style='FontSize=13,MarginV=5,MarginL=10,MarginR=10'" $(ROOT)/videos/$(NAME)-dummy.mp4

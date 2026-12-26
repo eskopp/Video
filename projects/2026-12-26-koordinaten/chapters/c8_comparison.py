@@ -60,5 +60,7 @@ def play(scene):
                 old.become(camera.cylinder(1))
 
         scene.play(UpdateFromAlphaFunc(solids, spin), run_time=6)
-    scene.wait(2)
+    message = words("Gleicher Körper, unterschiedliche mathematische Beschreibung.", 40)
+    scene.play(Write(message.move_to([0, -3.35, 0])), run_time=2)
+    scene.wait(3)
     scene.play(FadeOut(*scene.mobjects), run_time=1.2)
