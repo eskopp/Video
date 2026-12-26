@@ -1,4 +1,5 @@
 from common import *
+from cylinder import LIGHT
 from chapters.c5_space import VIEW
 from chapters.c6_cylindrical import half_plane
 from transforms import cartesian_to_spherical, cylinder_reach, spherical_to_cartesian
@@ -13,33 +14,41 @@ def ring(camera, radius, z, color, width=2, opacity=0.6):
     points = np.column_stack(
         [radius * np.cos(turn), radius * np.sin(turn), np.full(73, z)]
     )
-    return path(camera(points), color, width, opacity)
+    return camera.wire(points, color, width, opacity)
 
 
 def globe(camera, r):
-    """A sphere r = const as a disc with circles of latitude and meridians."""
-    silhouette = Circle(radius=r * UNIT * camera.scale.get_value(), color=TEXT)
-    silhouette.move_to(camera.centre).set_stroke(width=3).set_fill(TEXT, 0.1)
-    lines = VGroup(silhouette)
+    """A lit ball r = const with circles of latitude and meridians."""
+    size = r * UNIT * camera.scale.get_value()
+    shade = VGroup()
+    for i in range(16):
+        step = i / 16
+        disc = Circle(radius=size * (1 - 0.9 * step), stroke_width=0)
+        disc.move_to(camera.centre + size * 0.9 * step * np.array([*LIGHT[:2], 0]))
+        shade.add(disc.set_fill(shaded(TEXT, step), 0.06))
+    rim = Circle(radius=size, color=TEXT).move_to(camera.centre).set_stroke(width=3)
+    lines = VGroup(shade, rim)
     for theta in np.linspace(0, PI, 7)[1:-1]:
-        lines.add(ring(camera, r * np.sin(theta), r * np.cos(theta), TEXT, 2, 0.4))
+        lines.add(ring(camera, r * np.sin(theta), r * np.cos(theta), TEXT, 2, 0.6))
     polar = np.linspace(0, TAU, 73)
-    for phi in np.linspace(0, PI, 5)[:-1]:
+    for phi in np.linspace(0, PI, 7)[:-1]:
         x, y, z = spherical_to_cartesian(r, polar, phi)
-        lines.add(path(camera(np.column_stack([x, y, z])), TEXT, 2, 0.3))
+        lines.add(camera.wire(np.column_stack([x, y, z]), TEXT, 2, 0.45))
     return lines
 
 
 def cone(camera, theta, reach=4.6):
-    turn = np.linspace(0, TAU, 49)
-    faces = VGroup()
-    for a, b in zip(turn[:-1], turn[1:]):
-        corners = [(0, 0, 0)] + [
-            tuple(spherical_to_cartesian(reach, theta, t)) for t in (a, b)
-        ]
-        faces.add(Polygon(*camera(corners), stroke_width=0).set_fill(THETA, 0.22))
+    turn = np.linspace(0, TAU, 65)
+    faces = [
+        [(0, 0, 0)] + [tuple(spherical_to_cartesian(reach, theta, t)) for t in (a, b)]
+        for a, b in zip(turn[:-1], turn[1:])
+    ]
+    normals = [
+        (np.cos(t) * np.cos(theta), np.sin(t) * np.cos(theta), -np.sin(theta))
+        for t in (turn[:-1] + turn[1:]) / 2
+    ]
     rim = ring(camera, reach * np.sin(theta), reach * np.cos(theta), THETA, 4, 1)
-    return VGroup(faces, rim)
+    return VGroup(camera.surface(faces, normals, THETA), rim)
 
 
 def arc3(camera, radius, start, stop, color, theta_of=None):
@@ -69,7 +78,7 @@ def play(scene):
         return VGroup(
             camera.line((0, 0, 0), place(), TEXT, 7),
             Dot(tip, radius=0.11),
-            eq("P", size=40).next_to(tip, UR, buff=0.08),
+            eq("P", size=40).next_to(tip, DR, buff=0.05),
             eq("r", size=44).move_to((tip + camera.centre) / 2 + 0.3 * DR),
         )
 
@@ -178,7 +187,7 @@ def play(scene):
         scene.play(FadeOut(axes), run_time=0.6)
         scene.play(
             *camera.to(0, -PHI0, centre, 1.7, run_time=2.5),
-            shown.animate(run_time=2.5).set_value(0.2),
+            shown.animate(run_time=2.5).set_value(0),
         )
     wing.clear_updaters()
 
@@ -224,6 +233,7 @@ def play(scene):
     ):
         scene.play(FadeOut(wing), FadeIn(triangle), run_time=1.5)
         scene.play(FadeIn(split), run_time=1.2)
+    scene.wait(2)
 
     there = column(
         eq("x", "=", "r", r"\sin", r"\theta", r"\cos", r"\varphi", size=50),
@@ -236,6 +246,7 @@ def play(scene):
         "theta und phi."
     ):
         scene.play(ReplacementTransform(split, there), run_time=2)
+    scene.wait(3)
 
     back = column(
         eq("r", "=", r"\sqrt{", "x^2", "+", "y^2", "+", "z^2", "}", size=46),
@@ -250,6 +261,7 @@ def play(scene):
         scene.play(FadeOut(there), run_time=0.6)
         for row in back:
             scene.play(FadeIn(row, shift=0.2 * UP), run_time=1)
+    scene.wait(3)
 
     singular = column(
         eq(
@@ -277,6 +289,7 @@ def play(scene):
         "Im Ursprung sind beide Winkel unbestimmt, und auf der ganzen z-Achse ist es phi."
     ):
         scene.play(FadeIn(singular), run_time=1)
+    scene.wait(1.5)
 
     # the cylinder as seen in a cut through its axis
     scene.play(FadeOut(back, singular, triangle), run_time=0.8)
@@ -356,6 +369,7 @@ def play(scene):
         for first in (0, 2, 4):
             scene.play(FadeIn(cases[first : first + 2], shift=0.2 * UP), run_time=1)
             scene.wait(1.5)
+    scene.wait(2.5)
 
     with scene.say(
         "Für diesen Körper sind Kugelkoordinaten also die umständlichste Wahl."

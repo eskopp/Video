@@ -120,28 +120,28 @@
 
 **6:43** z ist r mal Cosinus theta, und der Abstand zur Achse, rho, ist r mal Sinus theta.
 
-**6:50** Setzt man dieses rho in die Formeln der Ebene ein, folgen x, y und z aus r, theta und phi.
+**6:52** Setzt man dieses rho in die Formeln der Ebene ein, folgen x, y und z aus r, theta und phi.
 
-**6:58** Zurück folgt r aus dem Pythagoras im Raum, theta aus dem Arkuscosinus von z durch r und phi wieder aus atan zwei.
+**7:03** Zurück folgt r aus dem Pythagoras im Raum, theta aus dem Arkuscosinus von z durch r und phi wieder aus atan zwei.
 
-**7:07** Im Ursprung sind beide Winkel unbestimmt, und auf der ganzen z-Achse ist es phi.
+**7:15** Im Ursprung sind beide Winkel unbestimmt, und auf der ganzen z-Achse ist es phi.
 
-**7:14** Und der Zylinder? Im Längsschnitt sieht man: Wie weit ein Strahl vom Mittelpunkt bis zur Oberfläche läuft, hängt von theta ab.
+**7:23** Und der Zylinder? Im Längsschnitt sieht man: Wie weit ein Strahl vom Mittelpunkt bis zur Oberfläche läuft, hängt von theta ab.
 
-**7:22** Trifft er Deckel oder Boden, ist r höchstens die halbe Höhe durch den Betrag von Cosinus theta. Trifft er den Mantel, ist es R durch Sinus theta. Die Grenze liegt an der Kante.
+**7:32** Trifft er Deckel oder Boden, ist r höchstens die halbe Höhe durch den Betrag von Cosinus theta. Trifft er den Mantel, ist es R durch Sinus theta. Die Grenze liegt an der Kante.
 
-**7:36** Für diesen Körper sind Kugelkoordinaten also die umständlichste Wahl.
+**7:48** Für diesen Körper sind Kugelkoordinaten also die umständlichste Wahl.
 
 ## 9. Vergleich
 
-**7:40** Dreimal derselbe Zylinder.
+**7:52** Dreimal derselbe Zylinder.
 
-**7:42** Kartesisch: x Quadrat plus y Quadrat höchstens R Quadrat, und z zwischen Boden und Deckel.
+**7:54** Kartesisch: x Quadrat plus y Quadrat höchstens R Quadrat, und z zwischen Boden und Deckel.
 
-**7:48** In Zylinderkoordinaten reichen zwei ganz einfache Grenzen.
+**8:00** In Zylinderkoordinaten reichen zwei ganz einfache Grenzen.
 
-**7:51** In Kugelkoordinaten mischen sich Abstand und Winkel. Dafür wäre dort eine Kugel nur eine einzige Zeile: r höchstens R.
+**8:03** In Kugelkoordinaten mischen sich Abstand und Winkel. Dafür wäre dort eine Kugel nur eine einzige Zeile: r höchstens R.
 
-**7:59** Der Körper ändert sich nie. Gute Koordinaten sind die, die zu seiner Form passen.
+**8:11** Der Körper ändert sich nie. Gute Koordinaten sind die, die zu seiner Form passen.
 
-Gesamtlänge: 8:08
+Gesamtlänge: 8:20

@@ -7,7 +7,7 @@ from functools import lru_cache
 import numpy as np
 from manim import *
 
-from cylinder import HEIGHT, RADIUS, cylinder, project
+from cylinder import HEIGHT, RADIUS, cylinder, project, depth, diffuse
 from style import *
 from transforms import polar_to_cartesian
 
@@ -173,6 +173,13 @@ def angle_arc(phi, radius=0.75):
     return VGroup(arc.set_stroke(width=7), label)
 
 
+def shaded(colour, light):
+    """A surface colour under the lamp that also lights the cylinder."""
+    dark = interpolate_color(ManimColor(BACKGROUND), ManimColor(colour), 0.45)
+    body = interpolate_color(dark, ManimColor(colour), light)
+    return interpolate_color(body, ManimColor(TEXT), 0.5 * light**6)
+
+
 class Camera3D:
     """Orthographic view; elevation pi/2 is the top view of the plane chapters."""
 
@@ -211,6 +218,35 @@ class Camera3D:
             self.scale.get_value(),
             opacity,
         )
+
+    def surface(self, faces, normals, colour):
+        """Translucent faces, lit one by one and painted from back to front."""
+        angles = self.elevation.get_value(), self.turn.get_value()
+        order = np.argsort([depth(np.mean(f, axis=0), *angles)[0] for f in faces])
+        group = VGroup()
+        for i in order:
+            towards = depth(normals[i], *angles)[0]
+            normal = np.asarray(normals[i]) * (1 if towards >= 0 else -1)
+            light = max(0.0, diffuse(normal, *angles))
+            front = depth(np.mean(faces[i], axis=0), *angles)[0] >= 0
+            face = Polygon(*self(faces[i]), stroke_width=0)
+            face.set_fill(shaded(colour, light), 0.5 if front else 0.28)
+            group.add(face)
+        return group
+
+    def wire(self, points, colour, width=2, opacity=0.6):
+        """A line on a body: faint where it runs behind the centre."""
+        angles = self.elevation.get_value(), self.turn.get_value()
+        front = depth(points, *angles) >= -1e-9
+        group, start = VGroup(), 0
+        for i in range(1, len(points) + 1):
+            if i == len(points) or front[i] != front[start]:
+                piece = points[start : i + 1]
+                if len(piece) > 1:
+                    share = 1 if front[start] else 0.3
+                    group.add(path(self(piece), colour, width, opacity * share))
+                start = i
+        return group
 
     def line(self, a, b, color=TEXT, width=4, opacity=1.0):
         return path(self([a, b]), color, width, opacity)

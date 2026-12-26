@@ -7,30 +7,26 @@ PHI0 = np.arctan2(POINT[1], POINT[0])
 
 def mantle(camera, rho):
     """A coaxial tube: two rings and translucent strips between them."""
-    turn = np.linspace(0, TAU, 49)
-    strips = VGroup()
-    for a, b in zip(turn[:-1], turn[1:]):
-        corners = [
+    turn = np.linspace(0, TAU, 65)
+    faces = [
+        [
             (rho * np.cos(t), rho * np.sin(t), z)
             for t, z in ((a, -H / 2), (b, -H / 2), (b, H / 2), (a, H / 2))
         ]
-        strip = Polygon(*camera(corners), stroke_width=0)
-        strips.add(strip.set_fill(RHO, 0.22))
-    rings = VGroup(
-        *[
-            path(
-                camera(
-                    np.column_stack(
-                        [rho * np.cos(turn), rho * np.sin(turn), np.full(49, z)]
-                    )
-                ),
-                RHO,
-                4,
-            )
-            for z in (-H / 2, H / 2)
-        ]
-    )
-    return VGroup(strips, rings)
+        for a, b in zip(turn[:-1], turn[1:])
+    ]
+    middle = (turn[:-1] + turn[1:]) / 2
+    normals = [(np.cos(t), np.sin(t), 0) for t in middle]
+    rings = [
+        camera.wire(
+            np.column_stack([rho * np.cos(turn), rho * np.sin(turn), np.full(65, z)]),
+            RHO,
+            4,
+            1,
+        )
+        for z in (-H / 2, H / 2)
+    ]
+    return VGroup(camera.surface(faces, normals, RHO), *rings)
 
 
 def half_plane(camera, phi, reach=4.6):

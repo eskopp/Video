@@ -19,10 +19,23 @@ def project(x, y, z, elevation, turn, centre):
     return np.column_stack([xr, up, np.zeros_like(xr)]) + centre
 
 
+def depth(points, elevation, turn):
+    """How far each direction or point reaches towards the viewer."""
+    x, y, z = np.atleast_2d(points).T
+    yr = np.sin(turn) * x + np.cos(turn) * y
+    return -np.cos(elevation) * yr + np.sin(elevation) * z
+
+
+def diffuse(normal, elevation, turn):
+    right, up, _ = project(*np.atleast_2d(normal).T, elevation, turn, 0)[0]
+    return float(np.dot([right, up, depth(normal, elevation, turn)[0]], LIGHT))
+
+
 def lit(diffuse):
-    return interpolate_color(
-        ManimColor(BACKGROUND), ManimColor(SURFACE), 0.35 + 0.65 * diffuse
+    body = interpolate_color(
+        ManimColor(BACKGROUND), ManimColor(SURFACE), 0.18 + 0.82 * diffuse
     )
+    return interpolate_color(body, ManimColor(TEXT), 0.45 * diffuse**12)
 
 
 def polygon(points, **style):
@@ -40,7 +53,7 @@ def cylinder(elevation, turn, centre, scale=1.0, opacity=1.0):
         x, y = scale * RADIUS * np.cos(angles), scale * RADIUS * np.sin(angles)
         return project(x, y, np.full_like(x, scale * z), elevation, turn, centre)
 
-    across = np.linspace(-1, 1, 15)
+    across = np.linspace(-1, 1, 31)
     normals = np.column_stack(
         [
             across,
@@ -60,4 +73,6 @@ def cylinder(elevation, turn, centre, scale=1.0, opacity=1.0):
     top = polygon(ring(around, HEIGHT / 2), stroke_width=3)
     top.set_fill(interpolate_color(face, lit(0.05), flat), opacity)
     top.set_stroke(TEXT, opacity=0.55)
-    return VGroup(side, top)
+    foot = VMobject().set_points_as_corners(ring(front, -HEIGHT / 2))
+    foot.set_stroke(TEXT, width=2, opacity=0.45 * opacity)
+    return VGroup(side, top, foot)
