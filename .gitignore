@@ -13,3 +13,5 @@ projects/*/local/
 projects/*/data/
 flora_incognita_*
 *.zip
+!shared/assets/naturalearth/*.zip
+!shared/assets/law/*.zip

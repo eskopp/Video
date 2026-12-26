@@ -1,7 +1,7 @@
 import urllib.request
 import zipfile
 
-from paths import DOWNLOADS, MAPS
+from paths import ASSETS, DOWNLOADS, MAPS
 
 LAYERS = [
     "50m/cultural/ne_50m_admin_0_countries",
@@ -37,9 +37,9 @@ for layer in LAYERS:
     fetch(f"https://naciscdn.org/naturalearth/{layer}.zip", MAPS / name)
 
 for url, archive, folder in [
-    (PROTECTION, "bartschv.zip", "bartschv"),
-    (RED_LIST, "rl_pflanzen.zip", "rl"),
+    (PROTECTION, ASSETS / "law" / "bartschv.zip", "bartschv"),
+    (RED_LIST, DOWNLOADS / "rl_pflanzen.zip", "rl"),
 ]:
-    fetch(url, DOWNLOADS / archive)
-    with zipfile.ZipFile(DOWNLOADS / archive) as content:
+    fetch(url, archive)
+    with zipfile.ZipFile(archive) as content:
         content.extractall(DOWNLOADS / folder)

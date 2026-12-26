@@ -2,9 +2,9 @@ import subprocess
 import sys
 import urllib.request
 
-from paths import ROOT
+from paths import ASSETS
 
-TRACK = ROOT / "shared" / "assets" / "downloads" / "underwater.mp3"
+TRACK = ASSETS / "music" / "underwater.mp3"
 SOURCE = "https://opengameart.org/sites/default/files/Cleyton%20RX%20-%20Underwater.mp3"
 
 silent, target = sys.argv[1], sys.argv[2]
