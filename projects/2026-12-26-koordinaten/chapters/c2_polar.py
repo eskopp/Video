@@ -93,12 +93,16 @@ def play(scene):
         lambda: column(
             eq("P", "=", "(", r"\rho", ",", r"\;", r"\varphi", ")", size=50),
             eq(r"\rho", "=", german(rho.get_value()), size=56),
-            eq(
-                r"\varphi",
-                "=",
-                german(np.degrees(phi.get_value() % TAU), 0),
-                r"^\circ",
-                size=56,
+            (
+                eq(r"\varphi", r"\text{ unbestimmt}", size=56)
+                if rho.get_value() < 0.05
+                else eq(
+                    r"\varphi",
+                    "=",
+                    german(np.degrees(phi.get_value() % TAU), 0),
+                    r"^\circ",
+                    size=56,
+                )
             ),
             top=2.0,
         )
