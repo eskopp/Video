@@ -3,7 +3,7 @@ ROOT := $(abspath ../..)
 QUALITY ?= m
 PYTHON := $(ROOT)/.venv/bin/python
 
-.PHONY: render check final
+.PHONY: render check final short
 
 $(PYTHON):
 	/usr/bin/python -m venv --system-site-packages $(ROOT)/.venv
@@ -22,3 +22,11 @@ render: check
 
 final:
 	$(MAKE) render QUALITY=k
+
+SIZE ?= 720,1280
+
+# make short SIZE=2160,3840 QUALITY=k for the final version
+short: check
+	PYTHONPATH=$(ROOT)/shared/manim:$(CURDIR) $(PYTHON) -m manim -q$(QUALITY) -r $(SIZE) --disable_caching --media_dir $(ROOT)/build/$(NAME) -o $(NAME)-short short.py Short
+	mkdir -p $(ROOT)/videos
+	cp "$$(find $(ROOT)/build/$(NAME)/videos -name $(NAME)-short.mp4 -printf "%T@ %p\n" | sort -n | tail -1 | cut -d" " -f2-)" $(ROOT)/videos/
