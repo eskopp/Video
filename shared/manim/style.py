@@ -35,3 +35,12 @@ PLANT = "#62b375"
 PLANT_NEW = "#e2f57a"
 LATIN = "#cdf0b6"
 MUTED = "#9aa89f"
+
+# coordinates keep their colour in every system
+COORD_X = ELECTRON
+COORD_Y = "#83c167"
+COORD_Z = PHASE_MINUS
+RHO = DENSITY
+PHI = NUCLEUS
+THETA = "#ff8fb1"
+SURFACE = "#5f86b0"
