@@ -1,4 +1,21 @@
-from manim import DOWN, UP, Create, FadeIn, FadeOut, Line, VGroup, VMobject
+import numpy as np
+from manim import (
+    DOWN,
+    UP,
+    Create,
+    Dot,
+    FadeIn,
+    FadeOut,
+    Integer,
+    LaggedStart,
+    Line,
+    MoveAlongPath,
+    UpdateFromFunc,
+    ValueTracker,
+    VGroup,
+    VMobject,
+    linear,
+)
 
 from style import BORDER_FINE, MUTED, PLANT, PLANT_NEW
 from text import tex
@@ -26,33 +43,80 @@ def play(scene):
     headline = tex("Jede Reise ist ein Sprung", 52).move_to([0, 3.3, 0])
     axis = Line([LEFT_END, BASE, 0], [LEFT_END + SPAN, BASE, 0], color=BORDER_FINE)
     marks = VGroup()
-    for station in scene.stations[1:]:
+    for station in scene.stations:
+        if len(station.cards) <= 2:
+            continue
         moment = station.rows.time.min()
         height = y((first < station.rows.time.max()).sum())
-        name = tex(station.name, 28, MUTED)
-        name.move_to([x(moment), min(height + 0.55, TOP + 0.4), 0])
-        marks.add(name.shift(0.1 * UP))
-    total = tex(f"{len(first)} Arten", 40, PLANT_NEW)
-    total.move_to([LEFT_END + SPAN - 0.6, BASE - 0.5, 0])
+        name = tex(station.name, 30, MUTED)
+        marks.add(name.move_to([x(moment), min(height + 0.65, TOP + 0.5), 0]))
 
-    scene.play(FadeIn(headline, axis), run_time=0.6)
-    scene.play(Create(curve), run_time=3.5)
-    scene.play(FadeIn(marks, total), run_time=0.8)
+    tip = Dot(points[0], color=PLANT_NEW, radius=0.13)
+    running = Integer(0, font_size=72, color=PLANT_NEW).move_to([-4.6, 1.8, 0])
+    unit = tex("Arten", 32, MUTED).next_to(running, DOWN, buff=0.2)
+
+    def follow(number):
+        share = (tip.get_y() - BASE) / (TOP - BASE)
+        number.set_value(int(round(share * len(first)))).set_color(PLANT_NEW)
+        number.move_to([-4.6, 1.8, 0])
+
+    scene.play(FadeIn(headline, axis, unit), run_time=0.6)
+    scene.add(running, tip)
+    scene.play(
+        Create(curve, rate_func=linear),
+        MoveAlongPath(tip, curve, rate_func=linear),
+        UpdateFromFunc(running, follow),
+        run_time=5,
+    )
+    scene.play(
+        LaggedStart(*[FadeIn(m, shift=0.3 * DOWN) for m in marks], lag_ratio=0.25),
+        run_time=1.5,
+    )
+    scene.wait(1.5)
+    scene.play(FadeOut(headline, axis, curve, marks, tip, running, unit), run_time=0.6)
+    once(scene)
+
+
+def once(scene):
+    """One dot per species; those seen a single time light up."""
+    counts = scene.obs.species.value_counts()
+    total, single = len(counts), int((counts == 1).sum())
+    columns = 38
+    dots = VGroup(
+        *[
+            Dot([(i % columns - (columns - 1) / 2) * 0.3, 0, 0], 0.085, color=PLANT)
+            for i in range(total)
+        ]
+    )
+    for i, dot in enumerate(dots):
+        dot.set_y(0.3 - (i // columns) * 0.3)
+    number = Integer(0, font_size=110, color=PLANT_NEW).move_to([0, 2.6, 0])
+    line = tex(f"von {total} Arten nur ein einziges Mal gesehen", 40)
+    line.move_to([0, 1.3, 0])
+    more = tex(f"Keine Art öfter als {int(counts.max())}-mal", 34, PLANT)
+    more.move_to([0, -3.4, 0])
+    lit = np.random.default_rng(1).permutation(total)[:single]
+
+    scene.play(
+        LaggedStart(*[FadeIn(d, scale=3) for d in dots], lag_ratio=0.004),
+        run_time=1.8,
+    )
+
+    def light(_, shown=[0]):
+        target = int(round(clock.get_value() * single))
+        for i in lit[shown[0] : target]:
+            dots[i].set_color(PLANT_NEW).scale(1.25)
+        shown[0] = max(shown[0], target)
+        number.set_value(shown[0]).set_color(PLANT_NEW).move_to([0, 2.6, 0])
+
+    clock = ValueTracker(0)
+    scene.add(number)
+    scene.play(
+        clock.animate.set_value(1),
+        UpdateFromFunc(dots, light),
+        FadeIn(line),
+        run_time=3,
+    )
+    scene.play(FadeIn(more, shift=0.2 * UP), run_time=0.6)
     scene.wait(2)
-    scene.play(FadeOut(headline, axis, curve, marks, total), run_time=0.6)
-
-    most = int(obs.species.value_counts().max())
-    once = int((obs.species.value_counts() == 1).sum())
-    big = tex(str(once), 200, PLANT_NEW).move_to([0, 0.8, 0])
-    line = tex(f"von {len(first)} Arten nur ein einziges Mal gesehen", 48).next_to(
-        big, DOWN, buff=0.5
-    )
-    more = tex(f"Keine Art öfter als {most}-mal", 36, PLANT).next_to(
-        line, DOWN, buff=0.6
-    )
-    scene.play(FadeIn(big, scale=1.4), run_time=0.7)
-    scene.play(FadeIn(line, shift=0.2 * UP), run_time=0.7)
-    scene.wait(1)
-    scene.play(FadeIn(more), run_time=0.6)
-    scene.wait(1.8)
-    scene.play(FadeOut(big, line, more), run_time=0.6)
+    scene.play(FadeOut(dots, number, line, more), run_time=0.6)

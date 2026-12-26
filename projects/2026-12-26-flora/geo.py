@@ -4,7 +4,7 @@ from manim import Circle, VGroup, VMobject, config
 from pyproj import Proj
 
 from paths import MAPS
-from style import BORDER, BORDER_FINE, LAND, MUTED, PLANT, PLANT_NEW
+from style import BACKGROUND, BORDER, BORDER_FINE, LAND, PLANT, PLANT_NEW, TEXT
 from text import tex
 
 CIRCLE = Circle(radius=1).points.copy()
@@ -29,15 +29,20 @@ def distance_km(lon1, lat1, lon2, lat2):
 class View:
     """Lambert azimuthal equal-area projection centred on the current view."""
 
-    def __init__(self, lon, lat, width_km, shift_x=0.0):
-        self.lon, self.lat, self.width, self.shift_x = lon, lat, width_km, shift_x
+    def __init__(self, lon, lat, width_km, shift_x=0.0, shift_y=0.0):
+        self.lon, self.lat, self.width = lon, lat, width_km
+        self.shift_x, self.shift_y = shift_x, shift_y
         self.proj = Proj(proj="laea", lon_0=lon, lat_0=lat, R=6_371_000)
         self.scale = config.frame_width / (width_km * 1000)
 
     def __call__(self, lon, lat):
         x, y = self.proj(np.asarray(lon), np.asarray(lat))
         return np.column_stack(
-            [x * self.scale + self.shift_x, y * self.scale, np.zeros(len(x))]
+            [
+                x * self.scale + self.shift_x,
+                y * self.scale + self.shift_y,
+                np.zeros(len(x)),
+            ]
         )
 
     def between(self, other, alpha):
@@ -49,6 +54,7 @@ class View:
             (1 - alpha) * self.lat + alpha * other.lat,
             width + np.sin(np.pi * alpha) * bulge,
             (1 - alpha) * self.shift_x + alpha * other.shift_x,
+            (1 - alpha) * self.shift_y + alpha * other.shift_y,
         )
 
 
@@ -100,10 +106,10 @@ class Map(VGroup):
         self.fallen = np.zeros(len(self.lon))
         self.legs = 0.0
         self.land = VMobject(
-            fill_color=LAND, fill_opacity=1, stroke_color=BORDER, stroke_width=1.6
+            fill_color=LAND, fill_opacity=1, stroke_color=BORDER, stroke_width=2.4
         )
-        self.borders = VMobject(stroke_color=BORDER_FINE, stroke_width=1)
-        self.route = VMobject(stroke_color=PLANT, stroke_width=2.5, stroke_opacity=0.45)
+        self.borders = VMobject(stroke_color=BORDER_FINE, stroke_width=1.5)
+        self.route = VMobject(stroke_color=PLANT, stroke_width=3.5, stroke_opacity=0.7)
         self.dots = VMobject(fill_color=PLANT, fill_opacity=0.95, stroke_width=0)
         self.halo = VMobject(fill_color=PLANT_NEW, fill_opacity=0.2, stroke_width=0)
         self.falling = VMobject(fill_color=PLANT_NEW, fill_opacity=1, stroke_width=0)
@@ -137,6 +143,9 @@ class Map(VGroup):
             reach = min(1, self.legs - leg)
             if reach <= 0:
                 break
+            # close up, older legs only clutter the picture
+            if self.view.width < 3500 and self.legs - leg > 1.5:
+                continue
             t = np.linspace(0, reach, 40)[:, None]
             bend = np.array([a[1] - b[1], b[0] - a[0], 0]) * 0.18
             arcs.append(segments(a + (b - a) * t + bend * 4 * t * (1 - t)))
@@ -152,7 +161,7 @@ def place_names(view, right=6.0, limit=6):
     chosen = []
     labels = VGroup()
     for name, point in zip(places.NAME_DE, at):
-        inside = -6 < point[0] < right and -2.2 < point[1] < 3.5
+        inside = -6 < point[0] < right and -2.2 < point[1] < 2.6
         if (
             not inside
             or not name
@@ -160,8 +169,8 @@ def place_names(view, right=6.0, limit=6):
         ):
             continue
         chosen.append(point)
-        mark = Circle(radius=0.025, color=MUTED, fill_opacity=1, stroke_width=0)
-        text = tex(name, 26, MUTED)
+        mark = Circle(radius=0.045, color=TEXT, fill_opacity=1, stroke_width=0)
+        text = tex(name, 34, TEXT).set_stroke(BACKGROUND, 6, background=True)
         labels.add(VGroup(mark.move_to(point), text.next_to(mark, buff=0.08)))
         if len(chosen) == limit:
             break

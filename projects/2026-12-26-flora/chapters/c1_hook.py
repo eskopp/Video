@@ -11,7 +11,9 @@ def wall(scene, start=0):
     """Two rows of photos, mixed across all stations."""
     mixed = [
         row
-        for group in zip_longest(*(s.mosaic[start : start + 3] for s in scene.stations))
+        for group in zip_longest(
+            *(s.mosaic[start : start + 3] for s in scene.stations if s.mosaic)
+        )
         for row in group
         if row is not None
     ]
