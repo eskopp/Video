@@ -167,13 +167,19 @@ def play(scene):
 
     # look straight at the half plane: it becomes a right triangle
     axes = scene.stage["axes3"]
-    wing.add_updater(lambda m: m.become(half_plane(camera, PHI0)))
+    shown = ValueTracker(1)
+    wing.add_updater(
+        lambda m: m.become(half_plane(camera, PHI0)).fade(1 - shown.get_value())
+    )
     centre = np.array([-5.0, -0.9, 0])
     with scene.say(
         "Schaut man genau auf diese Halbebene, liegt ein rechtwinkliges Dreieck vor uns."
     ):
         scene.play(FadeOut(axes), run_time=0.6)
-        scene.play(*camera.to(0, -PHI0, centre, 1.7, run_time=2.5))
+        scene.play(
+            *camera.to(0, -PHI0, centre, 1.7, run_time=2.5),
+            shown.animate(run_time=2.5).set_value(0.2),
+        )
     wing.clear_updaters()
 
     rho0, z0 = R0 * np.sin(THETA0), R0 * np.cos(THETA0)

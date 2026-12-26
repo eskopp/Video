@@ -14,21 +14,21 @@ def play(scene):
         scene.play(camera.turn.animate.set_value(0.25), run_time=5)
 
     with scene.say(
-        "Wir schauen von oben auf seine Grundfläche. Sie ist ein Kreis mit dem Radius vier."
+        "Wir schauen von oben auf ihn. Seine Grundfläche liegt in einer Ebene, und diese "
+        "Ebene wollen wir zuerst beschreiben."
     ):
         scene.play(*camera.to(PI / 2, 0, CENTRE, 1, run_time=3.5))
     solid.clear_updaters()
 
     axes = plane_axes()
-    upright, level = uprights(0), levels()
+    grid = square_grid()
     with scene.say(
-        "Um jeden Punkt darauf zu benennen, legen wir zwei Achsen an, die senkrecht "
+        "Um jeden Punkt darin zu benennen, legen wir zwei Achsen an, die senkrecht "
         "aufeinander stehen: die x-Achse und die y-Achse."
     ):
+        scene.play(FadeOut(solid), run_time=1)
         scene.play(*[GrowArrow(a) for a in axes[0]], FadeIn(axes[1]), run_time=1.5)
-        scene.play(
-            LaggedStart(*[Create(line) for line in [*upright, *level]]), run_time=2.5
-        )
+        scene.play(LaggedStart(*[Create(line) for line in grid]), run_time=2.5)
 
     px, py = ValueTracker(POINT[0]), ValueTracker(POINT[1])
     dot = always_redraw(lambda: dot_at(px.get_value(), py.get_value()))
@@ -71,5 +71,4 @@ def play(scene):
     scene.play(FadeOut(quadrants, readout), run_time=0.6)
     for moving in (dot, drop):
         moving.clear_updaters()
-    scene.stage.update(solid=solid, axes=axes, upright=upright, level=level)
-    scene.stage.update(dot=dot, drop=drop)
+    scene.stage.update(grid=grid, axes=axes, dot=dot, drop=drop)

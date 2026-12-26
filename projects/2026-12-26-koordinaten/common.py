@@ -97,6 +97,28 @@ def levels():
     return VGroup(*[plane_line([(-h, k), (h, k)], COORD_X) for k, h in halves])
 
 
+def square_grid(start=0.0):
+    """The cartesian grid, leaving out everything at angles below start."""
+    lines = VGroup()
+    along = np.linspace(-4.4, 4.4, 353)
+    for k in range(-4, 5):
+        fixed = np.full_like(along, k)
+        for points, color in (((fixed, along), COORD_X), ((along, fixed), COORD_Y)):
+            x, y = points
+            keep = np.arctan2(y, x) % TAU >= start
+            piece = []
+            for px, py, kept in zip(x, y, keep):
+                if kept:
+                    piece.append((px, py))
+                    continue
+                if len(piece) > 1:
+                    lines.add(plane_line(piece, color))
+                piece = []
+            if len(piece) > 1:
+                lines.add(plane_line(piece, color))
+    return lines
+
+
 def rays(amount):
     """Fan out from the positive x axis, the way the angle phi grows."""
     ends = [polar_to_cartesian(4, amount * j * TAU / 12) for j in range(1, 12)]

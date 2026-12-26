@@ -6,6 +6,7 @@ from chapters import (
     c2_polar,
     c3_trigonometry,
     c4_conversion,
+    c4b_side_by_side,
     c5_space,
     c6_cylindrical,
     c7_spherical,
@@ -18,6 +19,7 @@ CHAPTERS = [
     c2_polar,
     c3_trigonometry,
     c4_conversion,
+    c4b_side_by_side,
     c5_space,
     c6_cylindrical,
     c7_spherical,
@@ -28,8 +30,9 @@ CHAPTERS = [
 class Film(FilmScene):
     def construct(self):
         only = os.environ.get("CHAPTER")
+        chosen = [int(n) for n in only.split(",")] if only else []
         for number, chapter in enumerate(CHAPTERS, start=1):
-            if only and int(only) != number:
+            if chosen and number not in chosen:
                 continue
             self.chapter = f"{number}. {chapter.TITLE}"
             chapter.play(self)
