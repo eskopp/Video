@@ -21,6 +21,16 @@ Wissenschaftliche Erklärvideos. Bedienung über `make help`. `videos/` und
 - Nicht maßstäbliche Darstellungen werden im Bild als solche benannt.
 - Kein Ton, keine Musik, keine künstliche Stimme. Sprechertext als eigene Datei.
 
+## Videos über Weltraummissionen
+
+Ausnahme zum Fotoverbot: Clips und Bilder der NASA mit Quellenangabe in
+`sources.md` (vorher Nutzungsbedingungen prüfen). Sie werden mit ffmpeg unter
+oder neben die Manim-Zeichnung gelegt.
+Eigene Blender-Szenen sind als eigene Abschnitte erlaubt, nicht mit Manim
+vermischt.
+Eriks selbst eingesprochene Aufnahmen dürfen ins Video. Sie bleiben in
+`local/`, versioniert wird nur der Text (`sprechtext*.md`).
+
 ## Datenvideos über eigene Beobachtungen
 
 Ausnahme zum Fotoverbot: eigene Originalfotos (`ImageMobject`) und Kartendaten
