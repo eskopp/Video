@@ -57,8 +57,8 @@ def play(scene):
     shape = always_redraw(lambda: triangle(rho.get_value()))
     with scene.say(
         "Wie hängen die beiden Beschreibungen zusammen? In der Figur steckt ein "
-        "rechtwinkliges Dreieck. x ist die Ankathete von phi, y die Gegenkathete, "
-        "und rho die Hypotenuse."
+        "rechtwinkliges Dreieck. Im ersten Quadranten ist x die Ankathete von phi, y "
+        "die Gegenkathete, und rho die Hypotenuse."
     ):
         scene.clear(*scene.mobjects[:2], run_time=0.8)
         scene.play(FadeIn(shape), run_time=1.5)
@@ -172,8 +172,8 @@ def play(scene):
 
     cosine_name = title(r"\cos", r"\varphi")
     with scene.say(
-        "Sein waagerechter Abstand zeichnet die Cosinuskurve. Sie ist dieselbe Welle, "
-        "um neunzig Grad verschoben."
+        "Seine x-Koordinate, mit Vorzeichen, zeichnet die Cosinuskurve. Sie ist "
+        "dieselbe Welle, um neunzig Grad verschoben."
     ):
         phi.set_value(0.001)
         scene.play(

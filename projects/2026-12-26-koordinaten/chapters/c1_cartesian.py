@@ -7,8 +7,8 @@ def play(scene):
     camera = Camera3D(0.38, -0.7, ORIGIN)
     solid = always_redraw(camera.cylinder)
     with scene.say(
-        "Hier ist ein Zylinder. Er wird sich den ganzen Film über nicht verändern. "
-        "Ändern wird sich nur, wie wir ihn beschreiben."
+        "Ein Zylinder lässt sich auf verschiedene Arten beschreiben. Der Körper "
+        "bleibt dabei derselbe."
     ):
         scene.play(FadeIn(solid, scale=0.9), run_time=1.2)
         scene.play(camera.turn.animate.set_value(0.25), run_time=5)
@@ -61,8 +61,8 @@ def play(scene):
         ]
     )
     with scene.say(
-        "Bewegt sich der Punkt, ändern sich diese Zahlen. Ihre Vorzeichen verraten, in "
-        "welchem der vier Viertel er liegt."
+        "Bewegt sich der Punkt, ändern sich diese Zahlen. Ihre Vorzeichen verraten, "
+        "in welchem der vier Quadranten er liegt."
     ):
         scene.play(FadeIn(quadrants), run_time=0.6)
         for x, y in ((-2.4, 1.8), (-2.4, -1.8), (2.4, -1.8), POINT[:2]):

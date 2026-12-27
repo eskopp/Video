@@ -43,7 +43,7 @@ def level(camera, z, rho=4.0):
 def play(scene):
     camera = Camera3D(*VIEW)
     if "solid3" not in scene.stage:
-        scene.stage.update(solid3=camera.cylinder(0.55), axes3=camera.axes())
+        scene.stage.update(solid3=camera.cylinder(0.38), axes3=camera.axes())
         scene.stage.update(dot3=point_with_drops(camera, *POINT))
         scene.add(*scene.stage.values())
     rho, phi, z = ValueTracker(3), ValueTracker(PHI0), ValueTracker(POINT[2])
@@ -170,8 +170,8 @@ def play(scene):
         buff=0.25,
     )
     with scene.say(
-        "Der Zylinder selbst ist jetzt denkbar einfach beschrieben: rho höchstens R, z "
-        "höchstens die halbe Höhe nach oben und unten, phi beliebig."
+        "Der Zylinder selbst ist jetzt denkbar einfach beschrieben: rho höchstens R, "
+        "der Betrag von z höchstens die halbe Zylinderhöhe, phi beliebig."
     ):
         scene.play(FadeOut(there, back, dot), run_time=0.8)
         opacity = scene.stage["solid3"]

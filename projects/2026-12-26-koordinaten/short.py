@@ -27,7 +27,7 @@ class Short(FilmScene):
             self.play(FadeIn(solid, scale=0.9), FadeIn(question), run_time=1)
             self.play(camera.turn.animate.set_value(0.2), run_time=3)
 
-        axes, upright, level = plane_axes(), uprights(0), levels()
+        axes, grid = plane_axes(), square_grid()
         with self.say("Von oben ist die Grundfläche ein Kreis."):
             self.play(*camera.to(PI / 2, 0, centre, 1, run_time=2.5), FadeOut(question))
         solid.clear_updaters()
@@ -37,25 +37,37 @@ class Short(FilmScene):
             eq("x", "=", "2{,}4", size=80), eq("y", "=", "1{,}8", size=80)
         )
         with self.say("Kartesisch: so weit nach rechts, so weit nach oben."):
+            self.play(FadeOut(solid), run_time=0.5)
             self.play(*[GrowArrow(a) for a in axes[0]], FadeIn(axes[1]), run_time=1)
-            self.play(Create(upright), Create(level), run_time=1.5)
+            self.play(Create(grid), run_time=1.5)
             self.play(FadeIn(dot, scale=2), Create(drop), run_time=1)
             self.play(FadeIn(cartesian), run_time=0.7)
 
-        fan = rays(0)
+        sweep = ValueTracker(0.001)
+        pointer = always_redraw(lambda: sweep_arm(sweep.get_value()))
+        rings = always_redraw(lambda: sweep_circles(sweep.get_value()))
+        fan = always_redraw(lambda: sweep_spokes(sweep.get_value()))
         with self.say(
             "Jetzt ordnen wir die Fläche neu. Die Linien werden zu Kreisen, "
             "und vom Ursprung gehen Strahlen aus."
         ):
             self.play(
-                UpdateFromAlphaFunc(upright, lambda m, a: m.become(uprights(a))),
-                FadeOut(level, cartesian),
+                grid.animate.set_stroke(opacity=0.3),
                 drop.animate.set_opacity(0.3),
-                run_time=3.5,
+                FadeOut(cartesian),
+                run_time=0.8,
             )
-            self.play(
-                UpdateFromAlphaFunc(fan, lambda m, a: m.become(rays(a))), run_time=2
+            grid.add_updater(
+                lambda m: m.become(
+                    square_grid(sweep.get_value()).set_stroke(opacity=0.3)
+                )
             )
+            self.add(rings, fan, pointer, dot)
+            self.play(sweep.animate.set_value(TAU), run_time=5, rate_func=smooth)
+        for moving in (grid, pointer, rings, fan):
+            moving.clear_updaters()
+        self.remove(grid)
+        self.play(FadeOut(pointer), run_time=0.4)
 
         ray, arc = radius_arrow(3, PHI0), angle_arc(PHI0)
         polar = below(
@@ -76,7 +88,7 @@ class Short(FilmScene):
         body = ValueTracker(1)
         solid = always_redraw(lambda: camera.cylinder(body.get_value()))
         self.remove(*[m for m in self.mobjects if m not in (back,)])
-        flat = VGroup(upright, fan, axes, drop, ray, arc, dot)
+        flat = VGroup(rings, fan, axes, drop, ray, arc, dot)
         self.add(solid, flat, back)
         self.play(FadeOut(flat, back), run_time=0.6)
         self.play(
@@ -124,3 +136,4 @@ class Short(FilmScene):
         self.play(FadeIn(more), run_time=0.8)
         self.wait(2)
         self.write_narration(Path(__file__).with_name("narration_short.md"))
+        self.write_starts()

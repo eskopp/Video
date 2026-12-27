@@ -12,33 +12,7 @@ def play(scene):
     grid, axes = scene.stage["grid"], scene.stage["axes"]
     sweep = ValueTracker(0.001)
 
-    def arm():
-        angle = sweep.get_value()
-        tip = polar_to_cartesian(4.4, angle)
-        marks = [
-            Dot(at(*polar_to_cartesian(k, angle)), 0.07, color=RHO) for k in range(1, 5)
-        ]
-        return VGroup(path([at(0, 0), at(*tip)], PHI, 5), *marks)
-
-    def circles():
-        angles = np.linspace(0, sweep.get_value(), 200)
-        return VGroup(
-            *[
-                plane_line([polar_to_cartesian(k, a) for a in angles], RHO, 3, 0.7)
-                for k in range(1, 5)
-            ]
-        )
-
-    def spokes():
-        return VGroup(
-            *[
-                plane_line([(0, 0), polar_to_cartesian(4, j * TAU / 12)], PHI)
-                for j in range(12)
-                if j * TAU / 12 <= sweep.get_value()
-            ]
-        )
-
-    pointer, rings, fan = arm(), circles(), spokes()
+    pointer, rings, fan = (f(0.001) for f in (sweep_arm, sweep_circles, sweep_spokes))
     with scene.say(
         "Dieselbe Ebene lässt sich auch ganz anders beschreiben. Vom Ursprung aus legen "
         "wir einen Strahl an und markieren auf ihm die Abstände eins bis vier."
@@ -56,9 +30,9 @@ def play(scene):
     grid.add_updater(
         lambda m: m.become(square_grid(sweep.get_value()).set_stroke(opacity=0.3))
     )
-    pointer.add_updater(lambda m: m.become(arm()))
-    rings.add_updater(lambda m: m.become(circles()))
-    fan.add_updater(lambda m: m.become(spokes()))
+    pointer.add_updater(lambda m: m.become(sweep_arm(sweep.get_value())))
+    rings.add_updater(lambda m: m.become(sweep_circles(sweep.get_value())))
+    fan.add_updater(lambda m: m.become(sweep_spokes(sweep.get_value())))
     turning = always_redraw(lambda: angle_arc(sweep.get_value(), 0.45))
     scene.add(rings, fan, turning, pointer, scene.stage["dot"])
     with scene.say(

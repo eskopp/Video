@@ -1,8 +1,12 @@
 """Shared building blocks: formulas, the plane, the camera and the narration."""
 
+import json
+import os
 import re
+import wave
 from contextlib import contextmanager
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 from manim import *
@@ -124,6 +128,34 @@ def rays(amount):
     """Fan out from the positive x axis, the way the angle phi grows."""
     ends = [polar_to_cartesian(4, amount * j * TAU / 12) for j in range(1, 12)]
     return VGroup(*[plane_line([(0, 0), end], PHI) for end in ends])
+
+
+def sweep_arm(angle):
+    tip = polar_to_cartesian(4.4, angle)
+    marks = [
+        Dot(at(*polar_to_cartesian(k, angle)), 0.07, color=RHO) for k in range(1, 5)
+    ]
+    return VGroup(path([at(0, 0), at(*tip)], PHI, 5), *marks)
+
+
+def sweep_circles(angle):
+    angles = np.linspace(0, angle, 200)
+    return VGroup(
+        *[
+            plane_line([polar_to_cartesian(k, a) for a in angles], RHO, 3, 0.7)
+            for k in range(1, 5)
+        ]
+    )
+
+
+def sweep_spokes(angle):
+    return VGroup(
+        *[
+            plane_line([(0, 0), polar_to_cartesian(4, j * TAU / 12)], PHI)
+            for j in range(12)
+            if j * TAU / 12 <= angle
+        ]
+    )
 
 
 def disk():
@@ -267,11 +299,20 @@ class Camera3D:
         return group
 
 
+def spoken_seconds(number, line):
+    """The length of the own recording if there is one, else an estimate."""
+    if folder := os.environ.get("VOICE"):
+        with wave.open(f"{folder}/satz-{number:02d}.wav") as clip:
+            return clip.getnframes() / clip.getframerate()
+    return len(line.split()) / WORDS_PER_SECOND
+
+
 class FilmScene(Scene):
     def setup(self):
         self.stage = {}
         self.lines = []
         self.chapter = ""
+        self.offset = int(os.environ.get("SENTENCE_OFFSET", 0))
 
     def play(self, *animations, **kwargs):
         if "run_time" in kwargs:
@@ -284,7 +325,7 @@ class FilmScene(Scene):
         start = self.renderer.time
         self.lines.append((start, self.chapter, line))
         yield
-        needed = len(line.split()) / WORDS_PER_SECOND + 0.4
+        needed = spoken_seconds(self.offset + len(self.lines), line) + 0.4
         rest = needed - (self.renderer.time - start)
         if rest > 0.1:
             self.wait(rest)
@@ -307,6 +348,12 @@ class FilmScene(Scene):
         total = self.renderer.time
         lines += [f"Gesamtlänge: {int(total // 60)}:{int(total % 60):02d}"]
         path.write_text("\n".join(lines) + "\n")
+
+    def write_starts(self):
+        if folder := os.environ.get("VOICE"):
+            starts = [start for start, _, _ in self.lines]
+            name = f"starts{os.environ.get('CHAPTER', '')}.json"
+            Path(folder, name).write_text(json.dumps(starts))
 
     def write_subtitles(self, path):
         """One cue per part of a sentence, sharing its speaking time by word count."""

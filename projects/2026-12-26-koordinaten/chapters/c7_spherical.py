@@ -141,12 +141,19 @@ def play(scene):
             ),
         )
     )
+    cases = column(
+        eq("0", r"\le", r"\theta", r"\le", r"\pi", size=40),
+        eq(r"\theta", "=0,", r"\ \pi", r"\text{: Halbachse}", size=36),
+        eq(r"\theta", r"=\pi/2", r"\text{: Ebene}", size=36),
+        top=-1.3,
+        buff=0.3,
+    )
     with scene.say(
-        "theta ist der Winkel zur positiven z-Achse, von null am Nordpol bis pi am "
-        "Südpol. theta konstant ist ein Kegel."
+        "theta ist der Winkel zur positiven z-Achse. Bei konstantem theta entsteht "
+        "normalerweise ein Kegel."
     ):
         scene.play(FadeOut(ball), FadeIn(tilt), run_time=1)
-        scene.play(FadeIn(bowl), run_time=1)
+        scene.play(FadeIn(bowl, cases), run_time=1)
         scene.play(theta.animate.set_value(2.5), run_time=2)
         scene.play(theta.animate.set_value(THETA0), run_time=1.6)
 
@@ -166,7 +173,7 @@ def play(scene):
     with scene.say(
         "phi ist derselbe Azimut wie vorher, und phi konstant ist wieder eine Halbebene."
     ):
-        scene.play(FadeOut(bowl), FadeIn(wing, swing), run_time=1)
+        scene.play(FadeOut(bowl, cases), FadeIn(wing, swing), run_time=1)
         scene.play(phi.animate.set_value(PHI0 + 1.5), run_time=1.5)
         scene.play(phi.animate.set_value(PHI0), run_time=1.5)
 
@@ -286,7 +293,8 @@ def play(scene):
         buff=0.3,
     )
     with scene.say(
-        "Im Ursprung sind beide Winkel unbestimmt, und auf der ganzen z-Achse ist es phi."
+        "Im Ursprung sind beide Winkel unbestimmt. Auf der übrigen z-Achse ist nur "
+        "phi unbestimmt."
     ):
         scene.play(FadeIn(singular), run_time=1)
     scene.wait(1.5)
@@ -361,9 +369,10 @@ def play(scene):
         buff=0.3,
     )
     with scene.say(
-        "Trifft er Deckel oder Boden, ist r höchstens die halbe Höhe durch den Betrag "
-        "von Cosinus theta. Trifft er den Mantel, ist es R durch Sinus theta. Die Grenze "
-        "liegt an der Kante."
+        "Trifft er Deckel oder Boden, ist r höchstens die halbe Höhe durch den Betrag"
+        " von Cosinus theta. Trifft er den Mantel, ist es R durch Sinus theta. Beide "
+        "Grenzen gelten gleichzeitig, entscheidend ist die kleinere. An der Kante "
+        "sind sie gleich."
     ):
         scene.play(FadeIn(edge), run_time=0.8)
         for first in (0, 2, 4):

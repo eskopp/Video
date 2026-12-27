@@ -40,3 +40,4 @@ class Film(FilmScene):
             self.write_narration(Path(__file__).with_name("narration.md"))
             if subtitles := os.environ.get("SUBTITLES"):
                 self.write_subtitles(Path(subtitles))
+        self.write_starts()
