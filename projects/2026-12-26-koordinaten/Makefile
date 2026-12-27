@@ -51,3 +51,5 @@ thumbnail: | $(PYTHON)
 	PYTHONPATH=$(ROOT)/shared/manim:$(CURDIR) $(PYTHON) -m manim -s -r 3840,2160 --media_dir $(ROOT)/build/$(NAME)/thumbnail -o $(NAME)-thumbnail thumbnail.py Thumbnail
 	mkdir -p $(ROOT)/videos
 	cp "$$(find $(ROOT)/build/$(NAME)/thumbnail -name '$(NAME)-thumbnail*.png' -printf "%T@ %p\n" | sort -n | tail -1 | cut -d" " -f2-)" $(ROOT)/videos/$(NAME)-thumbnail.png
+	PYTHONPATH=$(ROOT)/shared/manim:$(CURDIR) $(PYTHON) -m manim -s -r 2160,3840 --media_dir $(ROOT)/build/$(NAME)/thumbnail -o $(NAME)-short-thumbnail thumbnail_short.py ShortThumbnail
+	cp "$$(find $(ROOT)/build/$(NAME)/thumbnail -name '$(NAME)-short-thumbnail*.png' -printf "%T@ %p\n" | sort -n | tail -1 | cut -d" " -f2-)" $(ROOT)/videos/$(NAME)-short-thumbnail.png
