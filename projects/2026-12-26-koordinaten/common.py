@@ -1,6 +1,8 @@
 """Shared building blocks: formulas, the plane, the camera and the narration."""
 
+import os
 import re
+import wave
 from contextlib import contextmanager
 from functools import lru_cache
 
@@ -267,6 +269,14 @@ class Camera3D:
         return group
 
 
+def spoken_seconds(number, line):
+    """The length of the own recording if there is one, else an estimate."""
+    if folder := os.environ.get("VOICE"):
+        with wave.open(f"{folder}/satz-{number:02d}.wav") as clip:
+            return clip.getnframes() / clip.getframerate()
+    return len(line.split()) / WORDS_PER_SECOND
+
+
 class FilmScene(Scene):
     def setup(self):
         self.stage = {}
@@ -284,7 +294,7 @@ class FilmScene(Scene):
         start = self.renderer.time
         self.lines.append((start, self.chapter, line))
         yield
-        needed = len(line.split()) / WORDS_PER_SECOND + 0.4
+        needed = spoken_seconds(len(self.lines), line) + 0.4
         rest = needed - (self.renderer.time - start)
         if rest > 0.1:
             self.wait(rest)

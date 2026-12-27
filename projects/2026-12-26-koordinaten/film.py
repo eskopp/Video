@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -40,3 +41,6 @@ class Film(FilmScene):
             self.write_narration(Path(__file__).with_name("narration.md"))
             if subtitles := os.environ.get("SUBTITLES"):
                 self.write_subtitles(Path(subtitles))
+            if voice := os.environ.get("VOICE"):
+                starts = [start for start, _, _ in self.lines]
+                Path(voice, "starts.json").write_text(json.dumps(starts))
