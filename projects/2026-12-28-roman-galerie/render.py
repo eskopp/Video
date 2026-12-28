@@ -29,7 +29,7 @@ FADE = timeline.SHORT_FADE if SHORT else timeline.FILM_FADE
 CARDS = cards.SHORT if SHORT else cards.FILM
 TEXT_FADE = 0.8
 NAMES = sorted({name for name, _, _ in SEGMENTS})
-WORKERS = 6 if FINAL else 12
+WORKERS = 2 if FINAL else 12
 
 
 def starts():
