@@ -33,13 +33,14 @@ Originale: `https://assets.science.nasa.gov/content/dam/science/missions/rst/rel
 
 Von den Seiten der einzelnen Bilder und den zugehörigen Mitteilungen.
 
-- Orion: 1400 Lichtjahre, acht Aufnahmefelder.
+- Orion: 1500 Lichtjahre (Mitteilung; die Bildseite nennt 1400), acht
+  Aufnahmefelder.
 - Carina: rund 7500 Lichtjahre (Mitteilung; die Bildseite nennt 7600), Blase
   Gum 31 nahe der Bildmitte, mehr als 2 Millionen Sterne.
 - Große Magellansche Wolke: 163 000 Lichtjahre, 10 bis 15 Millionen Sterne,
   S-förmiger Nebel LHA 120-N 119.
 - Milchstraßenzentrum: 26 000 Lichtjahre, 28 Felder, 300 Millionen Sterne.
-- Fornax A: rund 60 Millionen Lichtjahre (Bildseite; die Mitteilung nennt 65),
+- Fornax A: rund 65 Millionen Lichtjahre (Mitteilung; die Bildseite nennt 60),
   Schalen als Spur einer Verschmelzung, Nachbargalaxie NGC 1317.
 - Abell 3128: einige hundert Galaxien, 800 Millionen Lichtjahre.
 - Sterne mit Strahlen sind Vordergrundsterne: Die Strahlen entstehen durch

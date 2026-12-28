@@ -38,9 +38,13 @@ def caption(first, second, screen):
         camera = Camera()
         camera.capture_mobjects([group])
         text = Image.fromarray(np.asarray(camera.pixel_array).copy(), "RGBA")
-    blur = min(width, height) / 90
-    shade = text.getchannel("A").filter(ImageFilter.GaussianBlur(blur))
     shadow = Image.new("RGBA", screen)
-    shadow.putalpha(shade.point(lambda a: min(int(a * 2.2), 215)))
+    # a wide halo for bright backgrounds and a tight one around the letters
+    for blur, gain, limit in ((60, 3.5, 190), (300, 3.0, 220)):
+        radius = min(width, height) / blur
+        shade = text.getchannel("A").filter(ImageFilter.GaussianBlur(radius))
+        halo = Image.new("RGBA", screen)
+        halo.putalpha(shade.point(lambda a: min(int(a * gain), limit)))
+        shadow.alpha_composite(halo)
     shadow.alpha_composite(text)
     return shadow

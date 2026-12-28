@@ -86,9 +86,9 @@ def picture(time, images, keys):
 
 def lettered(canvas, time, layers):
     for (start, seconds, *_), layer in zip(CARDS, layers):
-        strength = min(
-            (time - start) / TEXT_FADE, (start + seconds - time) / TEXT_FADE, 1
-        )
+        # the first caption of the Short is there from the first frame on
+        fade_in = 1 if start == 0 else (time - start) / TEXT_FADE
+        strength = min(fade_in, (start + seconds - time) / TEXT_FADE, 1)
         if strength <= 0:
             continue
         faded = layer.copy()
@@ -133,7 +133,8 @@ def chunk(number, first, last):
         time = i / FPS
         canvas = lettered(picture(time, images, keys), time, layers)
         # fade from and to black at the very ends
-        strength = min(time / 1.0, (total() - time) / 2.0, 1)
+        fade_in = 1 if SHORT else time / 1.0
+        strength = min(fade_in, (total() - time) / 2.0, 1)
         if strength < 1:
             canvas = canvas.point(lambda v: int(v * max(strength, 0)))
         encoder.stdin.write(canvas.tobytes())

@@ -2,7 +2,7 @@
 
 FILM = [
     (2, 9, "Das Universum mit Romans Augen", "Erste Aufnahmen, Dezember 2026"),
-    (13, 8, "Orionnebel (M42)", "Sternentstehungsgebiet · rund 1400 Lichtjahre"),
+    (13, 8, "Orionnebel (M42)", "Sternentstehungsgebiet · rund 1500 Lichtjahre"),
     (25, 8, "Mosaik aus acht Aufnahmefeldern", "Infrarotlicht in sichtbaren Farben"),
     (
         61,
@@ -25,7 +25,7 @@ FILM = [
         211,
         8,
         "Fornax A (NGC 1316)",
-        "Linsenförmige Galaxie · rund 60 Millionen Lichtjahre",
+        "Linsenförmige Galaxie · rund 65 Millionen Lichtjahre",
     ),
     (221, 8, "Schalen aus Sternen", "Spuren einer früheren Verschmelzung"),
     (233, 8, "NGC 1317", "Die kleinere Nachbargalaxie"),
@@ -62,10 +62,10 @@ FILM = [
 ]
 
 SHORT = [
-    (0.3, 4, "Carinanebel", "rund 7500 Lichtjahre"),
-    (8.2, 5, "Orionnebel", "rund 1400 Lichtjahre"),
+    (0.0, 4.3, "Carinanebel", "rund 7500 Lichtjahre"),
+    (8.2, 5, "Orionnebel", "rund 1500 Lichtjahre"),
     (15.2, 4.5, "Große Magellansche Wolke", "rund 163\\,000 Lichtjahre"),
     (21.2, 5.5, "Zentrum der Milchstraße", "rund 26\\,000 Lichtjahre"),
-    (28.2, 4.5, "Galaxie Fornax A", "rund 60 Millionen Lichtjahre"),
+    (28.2, 4.5, "Galaxie Fornax A", "rund 65 Millionen Lichtjahre"),
     (34.2, 5.3, "Galaxienhaufen Abell 3128", "Bilder: NASA, STScI, Caltech/IPAC"),
 ]
