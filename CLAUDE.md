@@ -31,6 +31,12 @@ vermischt.
 Eriks selbst eingesprochene Aufnahmen dürfen ins Video. Sie bleiben in
 `local/`, versioniert wird nur der Text (`sprechtext*.md`).
 
+## Bildergalerien
+
+Offizielle Aufnahmen bildschirmfüllend mit ruhiger Kamerafahrt, ohne
+Sprechertext und ohne Parallaxe. Farben und Inhalte bleiben unverändert. Manim
+setzt nur die Texte (höchstens zwei Zeilen). Musik unter CC0.
+
 ## Datenvideos über eigene Beobachtungen
 
 Ausnahme zum Fotoverbot: eigene Originalfotos (`ImageMobject`) und Kartendaten
