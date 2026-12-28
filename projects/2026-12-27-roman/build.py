@@ -95,7 +95,10 @@ def blender(name, lines, note, *extra):
     target = BUILD / f"part-{name}.mp4"
     text = note_text(note)
     if (frames / "counter.srt").exists():
-        style = "Alignment=7,FontSize=16,MarginV=24,MarginR=12"
+        style = (
+            "Alignment=7,FontSize=16,MarginV=24,MarginR=12,"
+            "BorderStyle=3,OutlineColour=&H50000000"
+        )
         text += f",subtitles={frames / 'counter.srt'}:force_style='{style}'"
     ffmpeg(
         *["-framerate", str(FPS), "-i", frames / "%04d.png", *SILENCE, "-vf", text],
