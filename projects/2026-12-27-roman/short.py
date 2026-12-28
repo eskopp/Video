@@ -30,7 +30,11 @@ class ShortField(Narrated):
         hubble = Rectangle(width=136 * UNIT, height=123 * UNIT, color=NUCLEUS)
         hubble.set_fill(NUCLEUS, 0.8).set_z_index(2)
         hubble_name = words("Hubble, Infrarotkamera", 40, NUCLEUS).shift(4.7 * DOWN)
-        pointer = Line(hubble_name.get_top(), hubble.get_bottom(), color=NUCLEUS)
+        # the gap leaves room for the burnt-in captions
+        pointer = VGroup(
+            Line(hubble_name.get_top(), 3.6 * DOWN, color=NUCLEUS),
+            Line(2.2 * DOWN, hubble.get_bottom(), color=NUCLEUS),
+        )
         with self.say(3):
             self.play(FadeIn(hubble, scale=4), run_time=0.8)
             self.play(Create(pointer), FadeIn(hubble_name), run_time=0.6)
