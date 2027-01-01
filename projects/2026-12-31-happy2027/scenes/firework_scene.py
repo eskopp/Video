@@ -72,12 +72,14 @@ def build_timeline(
     t += duration * 0.05
 
     rng = np.random.default_rng(2027)
-    num_rounds = 2
+    num_shells = 5
     burst_gap = max(0.15, duration / 100)
     round_gap = max(0.8, duration * 0.04)
+    finale_t = duration - 8.0
+    round_duration = num_shells * burst_gap + round_gap
+    num_rounds = max(2, round((finale_t - t) / round_duration))
 
     for burst in range(num_rounds):
-        num_shells = 5
         for j in range(num_shells):
             c = colors[j % len(colors)]
             x = rng.uniform(100 * sx, 980 * sx)
@@ -92,8 +94,7 @@ def build_timeline(
             t += burst_gap
         t += round_gap
 
-    finale_t = max(t, duration - 8.0)
-    t = finale_t
+    t = max(t, finale_t)
 
     for _ in range(6):
         c = rng.choice(colors).tolist() if hasattr(colors[0], 'tolist') else rng.choice(colors)
