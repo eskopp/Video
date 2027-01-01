@@ -89,7 +89,7 @@ class CodeOverlay:
         self.titlebar_h = 36
         self.padding_top = 12
         self.padding_left = 16
-        self.lineno_width = 40
+        self.lineno_width = int(self.font.getlength("999") + self.font.getlength(" "))
 
     def _try_load_bold(self, size):
         candidates = [
